@@ -1,0 +1,21 @@
+.computer {
+  position: absolute;
+  right: 6%;
+  top: 18%;
+  height: 52%;
+  aspect-ratio: 16 / 10;
+  background: #c9d3df;
+  border: 0.5cqh solid #28305a;
+  padding: 2cqh;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: #4787dc;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 2.5cqh;
+}

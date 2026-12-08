@@ -1,0 +1,28 @@
+.main-menu {
+  position: absolute;
+  left: 5%;
+  top: 55%;
+  list-style: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 2.8cqh;
+}
+
+.menu-item {
+  color: #28305a;
+  margin-bottom: 2.5cqh;
+  cursor: pointer;
+}
+
+.menu-item.selected {
+  color: #d9534f;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3.5cqh;
+  visibility: hidden;
+}
+
+.selected .cursor {
+  visibility: visible;
+}
