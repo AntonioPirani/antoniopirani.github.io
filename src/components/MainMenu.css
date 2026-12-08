@@ -11,10 +11,17 @@
   color: #28305a;
   margin-bottom: 2.5cqh;
   cursor: pointer;
+  transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
 .menu-item.selected {
   color: #d9534f;
+}
+
+.main-menu.hidden {
+  transform: translateX(-150%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .cursor {
