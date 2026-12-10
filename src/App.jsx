@@ -1,19 +1,22 @@
 import { useState, useEffect } from 'react';
 import Stage from './components/Stage';
+import Room from './components/Room';
 import MainMenu from './components/MainMenu';
 import Computer from './components/Computer';
-import Room from './components/Room';
 import { menuItems } from './data/menuItems';
+import { fetchWeather } from './utils/weather';
 
 /**
- * Root component. Holds the menu state and handles keyboard navigation.
+ * Root component. Holds the menu and weather state and handles keyboard navigation.
  */
 function App() {
   const [selected, setSelected] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  const [time, setTime] = useState('day');
+  const [weather, setWeather] = useState('clear');
 
   /**
-   * Selects a menu entry and zooms into the computer screen.
+   * Selects a menu entry and opens its content.
    * @param {number} i - Index of the entry to open.
    */
   function openItem(i) {
@@ -22,7 +25,7 @@ function App() {
   }
 
   /**
-   * Zooms back out to the start screen.
+   * Closes the open content and returns to the start screen.
    */
   function closeItem() {
     setIsOpen(false);
@@ -46,13 +49,32 @@ function App() {
         openItem(selected);
       }
     }
+
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [selected, isOpen]);
+  }, [selected, isOpen]); // re-create the listener so it always sees the current state
+
+  useEffect(() => {
+    /**
+     * Fetches the weather and updates the window. Keeps the old values on error.
+     */
+    function update() {
+      fetchWeather()
+        .then((result) => {
+          setTime(result.time);
+          setWeather(result.weather);
+        })
+        .catch((error) => console.warn(error));
+    }
+
+    update();
+    const timer = setInterval(update, 15 * 60 * 1000); // refresh every 15 minutes
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <Stage>
-      <Room preview={menuItems[selected].preview} time="day" weather="clear" />
+      <Room preview={menuItems[selected].preview} time={time} weather={weather} />
       <MainMenu
         items={menuItems}
         selected={selected}
@@ -61,6 +83,10 @@ function App() {
         hidden={isOpen}
       />
       {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} />}
+      {/* TODO: remove this and put it in the options tab */}
+      <a className="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+        Weather data by Open-Meteo
+      </a>
     </Stage>
   );
 }
