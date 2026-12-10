@@ -1,0 +1,24 @@
+.glass {
+  position: absolute;
+  overflow: hidden;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.strip.fog {
+  top: auto;
+  bottom: 0;
+}
+
+.tiles {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}

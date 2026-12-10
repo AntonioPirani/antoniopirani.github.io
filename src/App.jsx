@@ -52,7 +52,7 @@ function App() {
 
   return (
     <Stage>
-      <Room preview={menuItems[selected].preview} />
+      <Room preview={menuItems[selected].preview} time="day" weather="clear" />
       <MainMenu
         items={menuItems}
         selected={selected}

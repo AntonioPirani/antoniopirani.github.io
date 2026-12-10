@@ -3,15 +3,29 @@ export const SCENE_WIDTH = 560;
 export const SCENE_HEIGHT = 270;
 
 
+/** Position of the window images for sky and mountain. */
+export const viewArea = { x: 56, y: 30, w: 160 };
+
+/** Position of the window frame */
+export const frameArea = { x: 43, y: 20, w: 188 };
+
 /**
- * Static layers of the room, drawn in this order (first = furthest back)
- * x, y: top-left corner on the scene; w: image width; height is auto
+ * The visible opening inside the frame, in scene pixels.
+ * Clouds, fog, rain and snow are clipped to this area.
  */
-export const layers = [
+export const glassArea = { x: 57, y: 31, w: 159, h: 84 };
+
+/** Widths of the strips and tiles, in art pixels. */
+export const stripWidths = { big: 380, small: 330, covered: 380, fog: 380 };
+export const TILE_SIZE = 32;
+
+/** Layers drawn behind the window. */
+export const backLayers = [
   { id: 'room', src: '/sprites/room.png', x: 0, y: 0, w: 560 },
-  { id: 'sky', src: '/sprites/window/sky_day_clear.png', x: 56, y: 30, w: 160 },
-  { id: 'mountains', src: '/sprites/window/mountain_day_clear.png', x: 56, y: 30, w: 160 },
-  { id: 'frame', src: '/sprites/window/window_frame.png', x: 43, y: 20, w: 188 },
+];
+
+/** Layers drawn in front of the window, in order. */
+export const frontLayers = [
   { id: 'desk', src: '/sprites/desk.png', x: 252, y: 172, w: 308 },
   { id: 'monitor', src: '/sprites/monitor.png', x: 327, y: 45, w: 162 },
   { id: 'keyboard', src: '/sprites/keyboard.png', x: 305, y: 200, w: 142 },
