@@ -1,24 +1,7 @@
 .computer {
   position: absolute;
-  top: 18%;
-  right: 6%;
-  width: 83.2cqh;
-  height: 52%;
-  background: #c9d3df;
-  border: 0.5cqh solid #28305a;
-  padding: 2cqh;
-  transition: all 0.8s ease-in-out;
-  transform: perspective(1200px) rotateY(-25deg);
-}
-
-.computer.zoomed {
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border-width: 0;
-  transform: none;
+  inset: 0;
+  animation: fade-in 0.4s ease;
 }
 
 .screen {

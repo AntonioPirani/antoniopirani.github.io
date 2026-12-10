@@ -1,15 +1,15 @@
 .main-menu {
   position: absolute;
-  left: 5%;
-  top: 55%;
+  left: 8%;
+  top: 65%;
   list-style: none;
   font-family: 'Press Start 2P', monospace;
-  font-size: 2.8cqh;
+  font-size: 3.5cqh;
 }
 
 .menu-item {
   color: #28305a;
-  margin-bottom: 2.5cqh;
+  margin-bottom: 3cqh;
   cursor: pointer;
   transition: transform 0.5s ease, opacity 0.5s ease;
 }

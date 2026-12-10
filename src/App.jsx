@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Stage from './components/Stage';
 import MainMenu from './components/MainMenu';
 import Computer from './components/Computer';
+import Room from './components/Room';
 import { menuItems } from './data/menuItems';
 
 /**
@@ -51,6 +52,7 @@ function App() {
 
   return (
     <Stage>
+      <Room preview={menuItems[selected].preview} />
       <MainMenu
         items={menuItems}
         selected={selected}
@@ -58,7 +60,7 @@ function App() {
         onOpen={openItem}
         hidden={isOpen}
       />
-      <Computer item={menuItems[selected]} isOpen={isOpen} onClose={closeItem} />
+      {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} />}
     </Stage>
   );
 }
