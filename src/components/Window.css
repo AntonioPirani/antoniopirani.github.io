@@ -83,3 +83,20 @@
     animation: none;
   }
 }
+
+
+/* Crossfade between window states */
+.window-state {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fade-in {
+  animation: window-fade 1.5s ease;
+}
+
+@keyframes window-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

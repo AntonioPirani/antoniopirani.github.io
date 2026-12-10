@@ -5,6 +5,7 @@ import MainMenu from './components/MainMenu';
 import Computer from './components/Computer';
 import { menuItems } from './data/menuItems';
 import { fetchWeather } from './utils/weather';
+import { preloadImages } from './utils/preload';
 
 /**
  * Root component. Holds the menu and weather state and handles keyboard navigation.
@@ -30,6 +31,13 @@ function App() {
   function closeItem() {
     setIsOpen(false);
   }
+
+  /**
+   * Preloading runs once
+   */
+  useEffect(() => {
+    preloadImages();
+  }, []);
 
   useEffect(() => {
     /**

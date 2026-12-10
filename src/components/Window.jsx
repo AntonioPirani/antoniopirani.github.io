@@ -110,12 +110,13 @@ function Lightning() {
 }
 
 /**
- * The window view: sky, clouds, mountains, weather effects and frame.
+ * Draws one state of the window: sky, clouds, mountains, weather effects and frame.
+ * Needed to smooth change weather and time conditions
  * @param {object} props
  * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
  * @param {'clear' | 'cloudy' | 'covered' | 'rainy' | 'snowy' | 'storm' | 'fog'} props.weather - Current weather.
  */
-function Window({ time, weather }) {
+function WindowView({ time, weather }) {
   const isGray = weather !== 'clear' && weather !== 'cloudy';
   const isRain = weather === 'rainy' || weather === 'storm';
   const sky = isGray ? 'gray' : 'clear';
@@ -161,6 +162,44 @@ function Window({ time, weather }) {
       {weather === 'snowy' && (
         <img className="layer" src={`${DIR}snow_sill.png`} alt="" style={toStyle(frameArea)} />
       )}
+    </>
+  );
+}
+
+/**
+ * The window. When the time or the weather changes, the new view fades in
+ * over the old one.
+ * @param {object} props
+ * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
+ * @param {'clear' | 'cloudy' | 'covered' | 'rainy' | 'snowy' | 'storm' | 'fog'} props.weather - Current weather.
+ */
+function Window({ time, weather }) {
+  const [shown, setShown] = useState({ time, weather });
+  const [previous, setPrevious] = useState(null);
+
+  // When the props change, remember the old state so it can stay visible during the fade.
+  if (shown.time !== time || shown.weather !== weather) {
+    setPrevious(shown);
+    setShown({ time, weather });
+  }
+
+  // Remove the old state once the fade has finished.
+  useEffect(() => {
+    if (!previous) return;
+    const timer = setTimeout(() => setPrevious(null), 1500);
+    return () => clearTimeout(timer);
+  }, [previous]);
+
+  return (
+    <>
+      {previous && (
+        <div className="window-state">
+          <WindowView time={previous.time} weather={previous.weather} />
+        </div>
+      )}
+      <div key={`${shown.time}_${shown.weather}`} className="window-state fade-in">
+        <WindowView time={shown.time} weather={shown.weather} />
+      </div>
     </>
   );
 }
