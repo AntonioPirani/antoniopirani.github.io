@@ -19,6 +19,8 @@ function windowImages() {
       `${DIR}clouds_${time}_big.png`,
       `${DIR}clouds_${time}_covered.png`,
       `${DIR}fog_${time}.png`,
+      `${DIR}effects/dark_${time}.png`,
+      `${DIR}effects/light_${time}.png`,
     );
   }
   list.push(
@@ -29,6 +31,8 @@ function windowImages() {
     `${DIR}lightning_a.png`,
     `${DIR}lightning_b.png`,
     `${DIR}snow_sill.png`,
+    `${DIR}effects/filter_covered.png`,
+    `${DIR}effects/glow_monitor.png`,
   );
   return list;
 }

@@ -1,7 +1,8 @@
 import './Room.css';
 import { toStyle } from '../utils/toStyle';
 import Window from './Window';
-import { backLayers, frontLayers, screenArea } from '../data/scene';
+import Atmosphere, { MonitorGlow } from './Atmosphere';
+import { backLayers, frontLayers, screenArea, WALLPAPER } from '../data/scene';
 
 /**
  * The pixel art room: stacks the static layers and shows the current screen preview.
@@ -20,7 +21,10 @@ function Room({ preview, time, weather }) {
       {frontLayers.map((layer) => (
         <img key={layer.id} className="layer" src={layer.src} alt="" style={toStyle(layer)} />
       ))}
+      <Atmosphere time={time} weather={weather} />
+      <img className="layer" src={WALLPAPER} alt="" style={toStyle(screenArea)} />
       <img key={preview} className="layer screen-preview" src={preview} alt="" style={toStyle(screenArea)} />
+      <MonitorGlow time={time} />
     </div>
   );
 }

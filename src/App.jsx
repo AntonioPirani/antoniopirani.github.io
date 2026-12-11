@@ -6,6 +6,7 @@ import Computer from './components/Computer';
 import { menuItems } from './data/menuItems';
 import { fetchWeather } from './utils/weather';
 import { preloadImages } from './utils/preload';
+import DebugPanel from './components/DebugPanel';
 
 /**
  * Root component. Holds the menu and weather state and handles keyboard navigation.
@@ -95,6 +96,9 @@ function App() {
       <a className="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
         Weather data by Open-Meteo
       </a>
+      {import.meta.env.DEV && (
+        <DebugPanel time={time} weather={weather} onTime={setTime} onWeather={setWeather} />
+      )}
     </Stage>
   );
 }

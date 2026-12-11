@@ -30,8 +30,13 @@ export const frontLayers = [
   { id: 'monitor', src: '/sprites/monitor.png', x: 327, y: 45, w: 162 },
   { id: 'keyboard', src: '/sprites/keyboard.png', x: 305, y: 200, w: 142 },
   { id: 'mouse', src: '/sprites/mouse.png', x: 455, y: 212, w: 26 },
-  { id: 'wallpaper', src: '/sprites/screens/wallpaper.png', x: 327, y: 45, w: 162 },
 ];
 
 /** Position of the screen overlays */
 export const screenArea = { x: 327, y: 45, w: 162 };
+
+/** The whole scene, for full-size layers like the lighting effects. */
+export const sceneArea = { x: 0, y: 0, w: 560 };
+
+/** Default image shown on the monitor screen, under the previews. */
+export const WALLPAPER = '/sprites/screens/wallpaper.png';
