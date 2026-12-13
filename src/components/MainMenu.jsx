@@ -8,10 +8,11 @@ import './MainMenu.css';
  * @param {(index: number) => void} props.onSelect  - Called when an entry is hovered.
  * @param {(index: number) => void} props.onOpen    - Called when an entry is clicked.
  * @param {boolean} props.hidden - Slides the menu out of view when true.
+ * @param {string} props.time - Time for menu colour change.
  */
-function MainMenu({ items, selected, onSelect, onOpen, hidden }) {
+function MainMenu({ items, selected, onSelect, onOpen, hidden, time }) {
   return (
-    <ul className={hidden ? 'main-menu hidden' : 'main-menu'}>
+    <ul className={`main-menu ${time}${hidden ? ' hidden' : ''}`}>
       {items.map((item, i) => (
         <li
           key={item.id}

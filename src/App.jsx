@@ -12,7 +12,7 @@ import DebugPanel from './components/DebugPanel';
  * Root component. Holds the menu and weather state and handles keyboard navigation.
  */
 function App() {
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [time, setTime] = useState('day');
   const [weather, setWeather] = useState('clear');
@@ -51,10 +51,10 @@ function App() {
         return;
       }
       if (e.key === 'ArrowDown') {
-        setSelected((selected + 1) % menuItems.length);
+        setSelected(selected === null ? 0 : (selected + 1) % menuItems.length);
       } else if (e.key === 'ArrowUp') {
-        setSelected((selected - 1 + menuItems.length) % menuItems.length);
-      } else if (e.key === 'Enter') {
+        setSelected(selected === null ? menuItems.length - 1 : (selected - 1 + menuItems.length) % menuItems.length);
+      } else if (e.key === 'Enter' && selected !== null) {
         openItem(selected);
       }
     }
@@ -83,13 +83,14 @@ function App() {
 
   return (
     <Stage>
-      <Room preview={menuItems[selected].preview} time={time} weather={weather} />
+      <Room items={menuItems} selected={selected} time={time} weather={weather} />
       <MainMenu
         items={menuItems}
         selected={selected}
         onSelect={setSelected}
         onOpen={openItem}
         hidden={isOpen}
+        time={time}
       />
       {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} />}
       {/* TODO: remove this and put it in the options tab */}

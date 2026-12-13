@@ -3,19 +3,31 @@
   left: 8%;
   top: 65%;
   list-style: none;
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Pixel', monospace;
   font-size: 3.5cqh;
+  --text: #28305a;
+  --selected: #d9534f;
+}
+
+.main-menu.sunset {
+  --text: #3a2430;
+  --selected: #c0392b;
+}
+
+.main-menu.night {
+  --text: #e8e6f0;
+  --selected: #85CED1;
 }
 
 .menu-item {
-  color: #28305a;
+  color: var(--text);
   margin-bottom: 3cqh;
   cursor: pointer;
   transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
 .menu-item.selected {
-  color: #d9534f;
+  color: var(--selected);
 }
 
 .main-menu.hidden {
