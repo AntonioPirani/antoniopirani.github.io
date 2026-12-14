@@ -16,6 +16,8 @@ function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [time, setTime] = useState('day');
   const [weather, setWeather] = useState('clear');
+  const [lightOn, setLightOn] = useState(false);
+  const [seen, setSeen] = useState([]);
 
   /**
    * Selects a menu entry and opens its content.
@@ -46,14 +48,15 @@ function App() {
      * @param {KeyboardEvent} e - The key press event.
      */
     function handleKey(e) {
+      if (e.target.tagName === 'BUTTON') return; // let buttons handle their own keys, avoids ENTER affecting the light switch
       if (isOpen) {
         if (e.key === 'Escape') closeItem();
         return;
       }
       if (e.key === 'ArrowDown') {
-        setSelected(selected === null ? 0 : (selected + 1) % menuItems.length);
+        select(selected === null ? 0 : (selected + 1) % menuItems.length);
       } else if (e.key === 'ArrowUp') {
-        setSelected(selected === null ? menuItems.length - 1 : (selected - 1 + menuItems.length) % menuItems.length);
+        select(selected === null ? menuItems.length - 1 : (selected - 1 + menuItems.length) % menuItems.length);
       } else if (e.key === 'Enter' && selected !== null) {
         openItem(selected);
       }
@@ -81,16 +84,27 @@ function App() {
     return () => clearInterval(timer);
   }, []);
 
+    /**
+   * Selects a menu entry and remembers it, so its screen overlay stays visible.
+   * @param {number} i - Index of the entry to select.
+   */
+  function select(i) {
+    setSelected(i);
+    setSeen((list) => (list.includes(i) ? list : [...list, i]));
+  }
+
   return (
     <Stage>
-      <Room items={menuItems} selected={selected} time={time} weather={weather} />
+      <Room items={menuItems} selected={selected} seen={seen} time={time} weather={weather} lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)}/>
       <MainMenu
         items={menuItems}
         selected={selected}
-        onSelect={setSelected}
+        onSelect={select}
         onOpen={openItem}
         hidden={isOpen}
         time={time}
+        lightOn={lightOn}
+        onToggleLight={() => setLightOn(!lightOn)}
       />
       {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} />}
       {/* TODO: remove this and put it in the options tab */}

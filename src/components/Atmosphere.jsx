@@ -21,19 +21,21 @@ function effectStyle(visible) {
  * @param {object} props
  * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
  * @param {string} props.weather - Current weather.
+ * @param {boolean} props.lightOn - Whether the ceiling light is on.
  */
-function Atmosphere({ time, weather }) {
+function Atmosphere({ time, weather, lightOn }) {
   const isGray = weather !== 'clear' && weather !== 'cloudy';
 
   return (
     <>
       {TIMES.map((t) => (
-        <img key={`dark_${t}`} className="effect multiply" src={`${DIR}dark_${t}.png`} alt="" style={effectStyle(time === t)} />
+        <img key={`dark_${t}`} className="effect blend-multiply" src={`${DIR}dark_${t}.png`} alt="" style={effectStyle(time === t)} />
       ))}
-      <img className="effect multiply" src={`${DIR}filter_covered.png`} alt="" style={effectStyle(isGray)} />
+      <img className="effect blend-multiply" src={`${DIR}filter_covered.png`} alt="" style={effectStyle(isGray)} />
       {TIMES.map((t) => (
-        <img key={`light_${t}`} className="effect screen" src={`${DIR}light_${t}.png`} alt="" style={effectStyle(time === t && !isGray)} />
+        <img key={`light_${t}`} className="effect blend-screen" src={`${DIR}light_${t}.png`} alt="" style={effectStyle(time === t && !isGray)} />
       ))}
+      <img className="effect blend-screen lamp" src={`${DIR}light_lamp.png`} alt="" style={effectStyle(lightOn)} />
     </>
   );
 }
@@ -46,7 +48,7 @@ function Atmosphere({ time, weather }) {
  */
 export function MonitorGlow({ time }) {
   return (
-    <img className="effect screen" src={`${DIR}glow_monitor.png`} alt="" style={effectStyle(time === 'night')} />
+    <img className="effect blend-screen" src={`${DIR}glow_monitor.png`} alt="" style={effectStyle(time === 'night')} />
   );
 }
 

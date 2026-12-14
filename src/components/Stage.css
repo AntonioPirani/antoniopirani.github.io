@@ -4,5 +4,34 @@
   height: 100%;
   overflow: hidden;
   container-type: size;
-  background: #d9dee6;
+  background: #d9dee6;   /* your wall colour */
+}
+
+.credit {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  font-size: 1.4cqh;
+  color: #28305a;
+  opacity: 0.6;
+}
+
+.light-switch {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.light-switch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.light-switch:focus-visible {
+  outline: 2px solid #d9534f;
+  outline-offset: 2px;
 }

@@ -33,6 +33,8 @@ function windowImages() {
     `${DIR}snow_sill.png`,
     `${DIR}effects/filter_covered.png`,
     `${DIR}effects/glow_monitor.png`,
+    '/sprites/switch_on.png',
+    `${DIR}effects/light_lamp.png`,
   );
   return list;
 }

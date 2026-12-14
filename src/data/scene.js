@@ -35,8 +35,17 @@ export const frontLayers = [
 /** Position of the screen overlays */
 export const screenArea = { x: 327, y: 45, w: 162 };
 
-/** The whole scene, for full-size layers like the lighting effects. */
+/** The whole scene, for full-size layers
+ * starts on top left of the screen
+ */
 export const sceneArea = { x: 0, y: 0, w: 560 };
 
-/** Default image shown on the monitor screen, under the previews. */
+/** Default image shown on the monitor screen */
 export const WALLPAPER = '/sprites/screens/wallpaper.png';
+
+/** The light switch on the wall, both ON and OFF */
+export const lightSwitch = {
+  on: '/sprites/switch_on.png',
+  off: '/sprites/switch_off.png',
+  x: 513, y: 124, w: 34,
+};
