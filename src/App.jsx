@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
-import Stage from './components/Stage';
-import Room from './components/Room';
-import MainMenu from './components/MainMenu';
-import Computer from './components/Computer';
 import { menuItems } from './data/menuItems';
 import { fetchWeather } from './utils/weather';
 import { preloadImages } from './utils/preload';
-import DebugPanel from './components/DebugPanel';
+import Stage from './scene/Stage';
+import Room from './scene/Room';
+import MainMenu from './scene/MainMenu';
+import DebugPanel from './dev/DebugPanel';
+import Computer from './pages/Computer';
 
 /**
  * Root component. Holds the menu and weather state and handles keyboard navigation.
