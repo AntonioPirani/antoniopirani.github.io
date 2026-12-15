@@ -14,10 +14,12 @@ import DebugPanel from './components/DebugPanel';
 function App() {
   const [selected, setSelected] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [time, setTime] = useState('day');
   const [weather, setWeather] = useState('clear');
   const [lightOn, setLightOn] = useState(false);
   const [seen, setSeen] = useState([]);
+  
 
   /**
    * Selects a menu entry and opens its content.
@@ -29,10 +31,15 @@ function App() {
   }
 
   /**
-   * Closes the open content and returns to the start screen.
+   * Fades out the open content, then zooms back out to the start screen.
    */
   function closeItem() {
-    setIsOpen(false);
+    if (isClosing) return; // already closing: ignore extra clicks or Esc presses
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsOpen(false);
+      setIsClosing(false);
+    }, 300);
   }
 
   /**
@@ -95,7 +102,7 @@ function App() {
 
   return (
     <Stage>
-      <Room items={menuItems} selected={selected} seen={seen} time={time} weather={weather} lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)}/>
+      <Room items={menuItems} selected={selected} seen={seen} time={time} weather={weather} lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)} zoomed={isOpen} />
       <MainMenu
         items={menuItems}
         selected={selected}
@@ -106,7 +113,7 @@ function App() {
         lightOn={lightOn}
         onToggleLight={() => setLightOn(!lightOn)}
       />
-      {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} />}
+      {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} closing={isClosing} />}
       {/* TODO: remove this and put it in the options tab */}
       <a className="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
         Weather data by Open-Meteo

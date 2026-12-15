@@ -4,16 +4,46 @@
   left: 50%;
   height: 100%;
   aspect-ratio: 560 / 270;
-  transform: translateX(-50%);
+  transform-origin: var(--cx, 50%) var(--cy, 50%);
+  transform: translateX(-50%) translate(0, 0) scale(1);
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: transform; /* tell the browser that element will scale and move; used for the zoom animation*/
+}
+
+/* Sprite sheets: 8 frames in a row, frame 1 at rest, frame 8 when zoomed */
+.sprite {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0% 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: background-position 1s steps(8, jump-none);
+}
+
+.scene.zoomed .sprite {
+  background-position: 100% 0;
+}
+
+/* The selected item's turning window: shown only while zooming or zoomed */
+.item-turn {
+  z-index: 2;
+  opacity: 0;
+  transition: background-position 1s steps(8, jump-none), opacity 0s 1s;
+}
+
+.scene.zoomed .item-turn {
+  opacity: 1;
+  transition: background-position 1s steps(8, jump-none), opacity 0s;
 }
 
 .layer {
   position: absolute;
   height: auto;
   image-rendering: pixelated;
+  pointer-events: none;
 }
 
-/* All screen overlays, shown once something has been selected */
 .previews {
   position: absolute;
   inset: 0;
@@ -26,20 +56,61 @@
   to { opacity: 1; }
 }
 
-/* Overlays in the background: slightly dimmed */
 .preview {
   filter: brightness(0.75);
-  transition: filter 0.2s ease;
+  transition: filter 0.2s ease, opacity 0.2s ease 1s;
 }
 
-/* The selected overlay: on top, full brightness, with a small pop */
 .preview.active {
   z-index: 1;
   filter: none;
   animation: bring-front 0.2s ease-out;
+  transition: filter 0.2s ease, opacity 0s 1s;
+}
+
+.scene.zoomed {
+  transform: translateX(-50%) translate(var(--tx), var(--ty)) scale(var(--zoom));
+}
+
+/* While zoomed: background windows fade out, the active one is replaced by its turn sheet */
+.scene.zoomed .preview {
+  opacity: 0;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.scene.zoomed .preview.active {
+  transition: none;
 }
 
 @keyframes bring-front {
   from { transform: translateY(2%); }
   to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .sprite,
+  .scene.zoomed .item-turn {
+    transition: none;
+  }
+}
+
+.light-switch {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.light-switch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.light-switch:focus-visible {
+  outline: 2px solid #d9534f;
+  outline-offset: 2px;
 }

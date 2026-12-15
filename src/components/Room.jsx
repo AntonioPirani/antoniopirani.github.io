@@ -2,36 +2,80 @@ import './Room.css';
 import { toStyle } from '../utils/toStyle';
 import Window from './Window';
 import Atmosphere, { MonitorGlow } from './Atmosphere';
-import { backLayers, frontLayers, screenArea, WALLPAPER, lightSwitch } from '../data/scene';
+import { SCENE_WIDTH, SCENE_HEIGHT, backLayers, frontLayers, lightSwitch, turnArea, SCREEN_TURN, zoomArea } from '../data/scene';
+
+/**
+ * Works out the camera values to zoom into an area so it covers the whole page.
+ * @param {{ x: number, y: number, w: number, h: number }} area - Target area in art pixels.
+ * @returns {object} CSS variables for the zoom.
+ */
+function zoomStyle(area) {
+  const cx = (area.x + area.w / 2) / SCENE_WIDTH;
+  const cy = (area.y + area.h / 2) / SCENE_HEIGHT;
+  const scale = Math.max(SCENE_HEIGHT / area.h, SCENE_WIDTH / area.w) * 1.02;
+  return {
+    '--cx': `${cx * 100}%`,
+    '--cy': `${cy * 100}%`,
+    '--tx': `${(0.5 - cx) * 100}%`,
+    '--ty': `${(0.5 - cy) * 100}%`,
+    '--zoom': scale,
+  };
+}
+
+/**
+ * A sprite sheet of 8 frames that turns from the first frame to the last when zoomed.
+ * @param {object} props
+ * @param {string} props.src - Path of the sprite sheet.
+ * @param {{ x: number, y: number, w: number, h: number }} props.area - Position of one frame.
+ * @param {string} [props.className] - Extra class.
+ */
+function Sprite({ src, area, className = '' }) {
+  return <div className={`sprite ${className}`} style={{ ...toStyle(area), backgroundImage: `url(${src})` }} />;
+}
+
+/** Camera values for the whole straight screen. Used when nothing is selected. */
+const SCREEN_ZOOM_STYLE = zoomStyle(zoomArea);
 
 /**
  * The pixel art room: layers, window, lighting, and the monitor screens.
  * @param {object} props
- * @param {{ id: string, preview: string, area: object }[]} props.items - Menu entries with their screen overlays.
+ * @param {{ id: string, preview: string, turn: string, area: object }[]} props.items - Menu entries with their screen overlays.
  * @param {number | null} props.selected - Index of the selected entry, or null if none yet.
+ * @param {number[]} props.seen - Indexes of the entries selected at least once, in order.
  * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
  * @param {'clear' | 'cloudy' | 'covered' | 'rainy' | 'snowy' | 'storm' | 'fog'} props.weather - Current weather.
  * @param {boolean} props.lightOn - Whether the ceiling light is on.
  * @param {() => void} props.onToggleLight - Called when the light switch is clicked.
- * @param {number[]} props.seen - Indexes of the entries selected at least once, in order.
+ * @param {boolean} props.zoomed - Whether the camera is zoomed into the selected window.
  */
-function Room({ items, selected, seen, time, weather, lightOn, onToggleLight }) {
+function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed }) {
+  const cameraStyle = selected !== null ? zoomStyle(items[selected].area) : SCREEN_ZOOM_STYLE;
+
   return (
-    <div className="scene">
+    <div className={zoomed ? 'scene zoomed' : 'scene'} style={cameraStyle}>
       {backLayers.map((layer) => (
         <img key={layer.id} className="layer" src={layer.src} alt="" style={toStyle(layer)} />
       ))}
-      <button className="light-switch" style={toStyle(lightSwitch)} onClick={onToggleLight}
-        aria-label={lightOn ? 'Turn the light off' : 'Turn the light on'} aria-pressed={lightOn}>
+      <button
+        className="light-switch"
+        style={toStyle(lightSwitch)}
+        onClick={onToggleLight}
+        aria-label={lightOn ? 'Turn the light off' : 'Turn the light on'}
+        aria-pressed={lightOn}
+      >
         <img src={lightOn ? lightSwitch.on : lightSwitch.off} alt="" />
       </button>
       <Window time={time} weather={weather} />
-      {frontLayers.map((layer) => (
-        <img key={layer.id} className="layer" src={layer.src} alt="" style={toStyle(layer)} />
-      ))}
+      {frontLayers.map((layer) =>
+        layer.sheet ? (
+          <Sprite key={layer.id} src={layer.sheet} area={layer} />
+        ) : (
+          <img key={layer.id} className="layer" src={layer.src} alt="" style={toStyle(layer)} />
+        )
+      )}
       <Atmosphere time={time} weather={weather} lightOn={lightOn} />
-      <img className="layer" src={WALLPAPER} alt="" style={toStyle(screenArea)} />
-      {selected !== null && (
+      <Sprite src={SCREEN_TURN} area={turnArea} />
+      {seen.length > 0 && (
         <div className="previews">
           {seen.map((i) => (
             <img
@@ -39,10 +83,13 @@ function Room({ items, selected, seen, time, weather, lightOn, onToggleLight }) 
               className={i === selected ? 'layer preview active' : 'layer preview'}
               src={items[i].preview}
               alt=""
-              style={toStyle(items[i].area)}
+              style={{ ...toStyle(items[i].area) }} /*, height: 'auto' */
             />
           ))}
         </div>
+      )}
+      {selected !== null && items[selected].turn && (
+        <Sprite src={items[selected].turn} area={items[selected].area} className="item-turn" />
       )}
       <MonitorGlow time={time} />
     </div>
