@@ -6,7 +6,7 @@ import Stage from './scene/Stage';
 import Room from './scene/Room';
 import MainMenu from './scene/MainMenu';
 import DebugPanel from './dev/DebugPanel';
-import Computer from './pages/Computer';
+import PageHost from './pages/PageHost';
 
 /**
  * Root component. Holds the menu and weather state and handles keyboard navigation.
@@ -113,14 +113,22 @@ function App() {
         lightOn={lightOn}
         onToggleLight={() => setLightOn(!lightOn)}
       />
-      {isOpen && <Computer item={menuItems[selected]} onClose={closeItem} closing={isClosing} />}
+      {isOpen && (
+      <PageHost
+          items={menuItems}
+          selected={selected}
+          onNavigate={select}
+          onClose={closeItem}
+          closing={isClosing}
+        />
+      )}
       {/* TODO: remove this and put it in the options tab */}
       <a className="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
         Weather data by Open-Meteo
       </a>
-      {import.meta.env.DEV && (
+      {/*import.meta.env.DEV && (
         <DebugPanel time={time} weather={weather} onTime={setTime} onWeather={setWeather} />
-      )}
+      )*/}
     </Stage>
   );
 }

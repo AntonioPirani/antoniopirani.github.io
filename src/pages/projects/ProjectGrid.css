@@ -1,0 +1,12 @@
+.project-icon-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.project-badge {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.2rem;
+  width: 1.6rem;
+  height: auto;
+}
