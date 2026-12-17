@@ -1,6 +1,7 @@
 import './PageHost.css';
 import ExplorerWindow from './explorer/ExplorerWindow';
 import ProjectsPage from './projects/ProjectsPage';
+import AboutPage from './about/AboutPage';
 
 /**
  * A temporary page for sections that aren't built yet.
@@ -18,6 +19,7 @@ function PlaceholderPage(props) {
 /** Which component shows which menu entry. Entries not listed use the placeholder. */
 const PAGES = {
   projects: ProjectsPage,
+  about: AboutPage,
 };
 
 /**
