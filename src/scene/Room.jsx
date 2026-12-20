@@ -5,14 +5,21 @@ import Atmosphere, { MonitorGlow } from './Atmosphere';
 import { SCENE_WIDTH, SCENE_HEIGHT, backLayers, frontLayers, lightSwitch, turnArea, SCREEN_TURN, zoomArea } from '../data/scene';
 
 /**
- * Works out the camera values to zoom into an area so it covers the whole page.
+ * Works out the camera values to zoom into an area so it fits entirely on screen, centred.
  * @param {{ x: number, y: number, w: number, h: number }} area - Target area in art pixels.
  * @returns {object} CSS variables for the zoom.
  */
 function zoomStyle(area) {
   const cx = (area.x + area.w / 2) / SCENE_WIDTH;
   const cy = (area.y + area.h / 2) / SCENE_HEIGHT;
-  const scale = Math.max(SCENE_HEIGHT / area.h, SCENE_WIDTH / area.w) * 1.02;
+
+  // How much of the scene's width is visible: the scene is always as tall as the
+  // browser window, so the visible width depends on the window's shape.
+  const visibleWidth = Math.min(SCENE_WIDTH, SCENE_HEIGHT * (window.innerWidth / window.innerHeight));
+
+  // Scale so the area fits both ways, with a small margin.
+  const scale = Math.min(SCENE_HEIGHT / area.h, visibleWidth / area.w) * 0.95;
+
   return {
     '--cx': `${cx * 100}%`,
     '--cy': `${cy * 100}%`,
@@ -33,9 +40,6 @@ function Sprite({ src, area, className = '' }) {
   return <div className={`sprite ${className}`} style={{ ...toStyle(area), backgroundImage: `url(${src})` }} />;
 }
 
-/** Camera values for the whole straight screen. Used when nothing is selected. */
-const SCREEN_ZOOM_STYLE = zoomStyle(zoomArea);
-
 /**
  * The pixel art room: layers, window, lighting, and the monitor screens.
  * @param {object} props
@@ -49,7 +53,7 @@ const SCREEN_ZOOM_STYLE = zoomStyle(zoomArea);
  * @param {boolean} props.zoomed - Whether the camera is zoomed into the selected window.
  */
 function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed }) {
-  const cameraStyle = selected !== null ? zoomStyle(items[selected].area) : SCREEN_ZOOM_STYLE;
+  const cameraStyle = zoomStyle(selected !== null ? items[selected].area : zoomArea);
 
   return (
     <div className={zoomed ? 'scene zoomed' : 'scene'} style={cameraStyle}>
