@@ -1,0 +1,112 @@
+.contact {
+  display: grid;
+  justify-items: center;
+  padding-top: 10vh;
+}
+
+.contact-card {
+  width: 100%;
+  max-width: 40rem;
+  border: 2px solid #1d3556;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.contact-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: #1d3556;
+  color: #f1c84b;
+  font-family: 'Pixel', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.contact-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.contact-label {
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+  color: #6b6450;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact-email {
+  margin-bottom: 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #2d6fc7;
+  border-radius: 5px;
+  background: #2d6fc7;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.contact-button-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* On the filled blue button, turn the icon white to match the text */
+.contact-button:not(.secondary) .contact-button-icon {
+  filter: brightness(0) invert(1);
+}
+
+.contact-button.secondary {
+  background: #fff;
+  color: #2d6fc7;
+}
+
+.contact-button.copied {
+  background: #1d9e75;
+  border-color: #1d9e75;
+}
+
+.contact-divider {
+  margin: 1.4rem 0;
+  border: none;
+  border-top: 1px solid #e3e8ef;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #2d6fc7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Hidden on screen, but read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

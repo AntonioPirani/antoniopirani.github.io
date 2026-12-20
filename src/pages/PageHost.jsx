@@ -2,6 +2,7 @@ import './PageHost.css';
 import ExplorerWindow from './explorer/ExplorerWindow';
 import ProjectsPage from './projects/ProjectsPage';
 import AboutPage from './about/AboutPage';
+import ContactPage from './contact/ContactPage';
 
 /**
  * A temporary page for sections that aren't built yet.
@@ -20,6 +21,7 @@ function PlaceholderPage(props) {
 const PAGES = {
   projects: ProjectsPage,
   about: AboutPage,
+  contact: ContactPage,
 };
 
 /**
