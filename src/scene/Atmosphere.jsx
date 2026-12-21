@@ -43,7 +43,7 @@ function Atmosphere({ time, weather, lightOn }) {
         <img key={`light_${t}`} className="effect" src={`${DIR}light_${t}.png`} alt="" style={effectStyle(time === t && !isGray)} />
       ))}
       {TIMES.map((t) => (
-        <img key={`lamp_${t}`} className="effect" src={`${DIR}lamp_${t}.png`} alt="" style={effectStyle(time === t && lightOn, 0.25)} />
+        <img key={`lamp_${t}`} className="effect lamp" src={`${DIR}lamp_${t}.png`} alt="" style={effectStyle(time === t && lightOn, 0.25)} />
       ))}
     </>
   );
@@ -59,7 +59,7 @@ function Atmosphere({ time, weather, lightOn }) {
 export function MonitorGlow({ time, monitorOn }) {
   return (
     <img
-      className="effect"
+      className="effect monitor-glow"
       src={`${DIR}glow_monitor.png`}
       alt=""
       style={effectStyle(time === 'night' && monitorOn)}

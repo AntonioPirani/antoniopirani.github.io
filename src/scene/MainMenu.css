@@ -7,6 +7,7 @@
   font-size: 3.5cqh;
   --text: #28305a;
   --selected: #d9534f;
+  transition: transform 0.5s ease 0.8s, opacity 0.5s ease 0.8s; /* after the zoom-out it reappears */
 }
 
 .main-menu.sunset {
@@ -34,6 +35,7 @@
   transform: translateX(-150%);
   opacity: 0;
   pointer-events: none;
+  transition-delay: 0s; /* disappears when a page opens */
 }
 
 .cursor {

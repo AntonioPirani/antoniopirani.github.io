@@ -44,3 +44,8 @@ html, body, #root {
 .skip-zoom .page-host {
   animation-delay: 0s !important;
 }
+
+.skip-zoom .main-menu,
+.reduce-motion .main-menu {
+  transition-delay: 0s;
+}

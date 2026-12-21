@@ -135,8 +135,9 @@
 .cv-button {
   display: flex;
   align-items: center;
-  gap: 0,4rem;
-  padding: 0.45rem 0.75rem;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.45rem;
   border: 1px solid #2d6fc7;
   border-radius: 5px;
   background: #2d6fc7;

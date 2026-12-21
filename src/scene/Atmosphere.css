@@ -4,3 +4,8 @@
   pointer-events: none;
   transition: opacity 1.5s ease, visibility 1.5s;
 }
+
+.effect.lamp,
+.effect.monitor-glow {
+  transition: opacity 0.1s ease, visibility 0.1s;
+}

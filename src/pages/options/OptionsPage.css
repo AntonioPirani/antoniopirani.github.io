@@ -33,13 +33,6 @@
   letter-spacing: 0.05em;
 }
 
-/* Weather, time of day and location side by side */
-.options-world-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.75rem;
-}
-
 /* Option buttons */
 .option-buttons {
   display: flex;
@@ -125,6 +118,10 @@
   width: 1.1rem;
   height: 1.1rem;
   cursor: pointer;
+}
+
+.options-toggle span {
+  min-width: 8rem;
 }
 
 /* Achievements */

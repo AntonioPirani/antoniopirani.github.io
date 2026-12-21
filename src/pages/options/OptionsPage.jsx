@@ -107,43 +107,41 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
 
         <section className="options-section">
           <h2>World settings</h2>
-          <div className="options-world-row">
-            <div className="options-field">
-              <p className="options-label">Weather</p>
-              <OptionButtons
-                label="Weather"
-                options={WEATHERS}
-                value={settings.weather}
-                onChange={(weather) => onSettingsChange({ weather })}
-              />
-            </div>
+          <div className="options-field">
+            <p className="options-label">Weather</p>
+            <OptionButtons
+              label="Weather"
+              options={WEATHERS}
+              value={settings.weather}
+              onChange={(weather) => onSettingsChange({ weather })}
+            />
+          </div>
 
-            <div className="options-field">
-              <p className="options-label">Time of day</p>
-              <OptionButtons
-                label="Time of day"
-                options={TIMES}
-                value={settings.time}
-                onChange={(time) => onSettingsChange({ time })}
-              />
-            </div>
+          <div className="options-field">
+            <p className="options-label">Time of day</p>
+            <OptionButtons
+              label="Time of day"
+              options={TIMES}
+              value={settings.time}
+              onChange={(time) => onSettingsChange({ time })}
+            />
+          </div>
 
-            <div className="options-field">
-              <label className="options-label" htmlFor="options-location">Location</label>
-              <div className="options-select-wrap">
-                <img src={`${ICONS}location.svg`} alt="" width="16" />
-                <select
-                  id="options-location"
-                  className="options-select"
-                  value={settings.location}
-                  onChange={(e) => onSettingsChange({ location: e.target.value })}
-                  title="Choose whose weather the window shows"
-                >
-                  {LOCATIONS.map((location) => (
-                    <option key={location.id} value={location.id}>{location.label}</option>
-                  ))}
-                </select>
-              </div>
+          <div className="options-field">
+            <label className="options-label" htmlFor="options-location">Location</label>
+            <div className="options-select-wrap">
+              <img src={`${ICONS}location.svg`} alt="" width="16" />
+              <select
+                id="options-location"
+                className="options-select"
+                value={settings.location}
+                onChange={(e) => onSettingsChange({ location: e.target.value })}
+                title="Choose whose weather the window shows"
+              >
+                {LOCATIONS.map((location) => (
+                  <option key={location.id} value={location.id}>{location.label}</option>
+                ))}
+              </select>
             </div>
           </div>
 
