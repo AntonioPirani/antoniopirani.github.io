@@ -32,7 +32,7 @@ function ExplorerWindow({ title, path, items, selected, onNavigate, onClose, onB
           <span className="explorer-control" aria-hidden="true">
             <img src={`${ICONS}maximise.svg`} alt="" />
           </span>
-          <button className="explorer-control explorer-close" onClick={onClose} aria-label="Close">
+          <button className="explorer-control explorer-close" onClick={onClose} aria-label="Close" title='Close and go back to the room'>
             <img src={`${ICONS}close.svg`} alt="" />
           </button>
         </div>
@@ -40,9 +40,9 @@ function ExplorerWindow({ title, path, items, selected, onNavigate, onClose, onB
 
       <div className="explorer-toolbar">
         <div className="explorer-nav">
-          <button onClick={onBack} disabled={!onBack} aria-label="Back">←</button>
-          <button onClick={onForward} disabled={!onForward} aria-label="Forward">→</button>
-          <button onClick={onUp} disabled={!onUp} aria-label="Up one level">↑</button>
+          <button onClick={onBack} disabled={!onBack} aria-label="Back" title="Back">←</button>
+          <button onClick={onForward} disabled={!onForward} aria-label="Forward" title="Forward">→</button>
+          <button onClick={onUp} disabled={!onUp} aria-label="Up one level" title="Up one level">↑</button>
         </div>
         <div className="explorer-address">
           {ROOT}
@@ -50,17 +50,17 @@ function ExplorerWindow({ title, path, items, selected, onNavigate, onClose, onB
             <span key={i}>
               {i > 0 && '\\'}
               {part.onClick ? (
-                <button className="explorer-crumb" onClick={part.onClick}>{part.label}</button>
+                <button className="explorer-crumb" onClick={part.onClick} title={`Go to ${part.label}`}>{part.label}</button>
               ) : (
                 part.label
               )}
             </span>
           ))}
         </div>
-        <button className="explorer-filter" aria-label="Filter (coming soon)">
+        <button className="explorer-filter" aria-label="Filter (coming soon)" title='Filter coming soon'>
           <img src={`${ICONS}filter.svg`} alt="" />
         </button>
-        <input className="explorer-search" type="search" placeholder="Search" aria-label="Search (coming soon)" />
+        <input className="explorer-search" type="search" placeholder="Search" aria-label="Search (coming soon)" title='Search coming soon'/>
       </div>
 
       <div className="explorer-body">
@@ -71,6 +71,7 @@ function ExplorerWindow({ title, path, items, selected, onNavigate, onClose, onB
               key={item.id}
               className={i === selected ? 'explorer-link active' : 'explorer-link'}
               onClick={() => onNavigate(i)}
+              title={`Open ${item.label}`}
             >
               <img className="explorer-link-icon" src={item.icon} alt="" />
               {item.label}

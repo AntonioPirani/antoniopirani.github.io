@@ -114,3 +114,37 @@
   outline: 2px solid #d9534f;
   outline-offset: 2px;
 }
+
+/* Monitor power */
+.monitor-off-image {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.scene.monitor-off .monitor-off-image {
+  opacity: 1;
+}
+
+.screen-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.scene.monitor-off .screen-layers {
+  opacity: 0;
+}
+
+.power-button {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.power-button:focus-visible {
+  outline: 2px solid #d9534f;
+  outline-offset: 1px;
+}

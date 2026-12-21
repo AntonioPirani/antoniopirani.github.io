@@ -19,15 +19,21 @@ function App() {
   const [weather, setWeather] = useState('clear');
   const [lightOn, setLightOn] = useState(false);
   const [seen, setSeen] = useState([]);
+  const [monitorOn, setMonitorOn] = useState(true);
   
 
   /**
-   * Selects a menu entry and opens its content.
+   * Opens a menu entry. If the monitor is off, turns it on first, then zooms in.
    * @param {number} i - Index of the entry to open.
    */
   function openItem(i) {
-    setSelected(i);
-    setIsOpen(true);
+    select(i);
+    if (monitorOn) {
+      setIsOpen(true);
+      return;
+    }
+    setMonitorOn(true);
+    setTimeout(() => setIsOpen(true), 400); // let the screen come on before zooming
   }
 
   /**
@@ -102,7 +108,15 @@ function App() {
 
   return (
     <Stage>
-      <Room items={menuItems} selected={selected} seen={seen} time={time} weather={weather} lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)} zoomed={isOpen} />
+      <Room 
+        items={menuItems} 
+        selected={selected} 
+        seen={seen} 
+        time={time} weather={weather} 
+        lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)} 
+        zoomed={isOpen} 
+        monitorOn={monitorOn} onTogglePower={() => setMonitorOn(!monitorOn)} 
+      />
       <MainMenu
         items={menuItems}
         selected={selected}

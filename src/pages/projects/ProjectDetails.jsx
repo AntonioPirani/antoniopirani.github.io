@@ -32,7 +32,7 @@ function ProjectDetails({ project }) {
       {project.links?.length > 0 && (
         <div className="project-links">
           {project.links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+            <a key={link.url} href={link.url} target="_blank" rel="noreferrer" title={`${link.label} (opens in a new tab)`}>{link.label}</a>
           ))}
         </div>
       )}

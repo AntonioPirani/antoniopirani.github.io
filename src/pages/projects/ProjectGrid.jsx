@@ -10,7 +10,7 @@ function ProjectGrid({ projects, onOpen }) {
   return (
     <div className="project-grid">
       {projects.map((project) => (
-        <button key={project.id} className="project-folder" onClick={() => onOpen(project.id)}>
+        <button key={project.id} className="project-folder" onClick={() => onOpen(project.id)} title={`Open ${project.title}`}>
           <span className="project-icon-wrap">
             <img className="project-icon" src={project.icon || DEFAULT_ICON} alt="" />
             {project.badge && <img className="project-badge" src={project.badge} alt="" />}

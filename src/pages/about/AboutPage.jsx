@@ -81,7 +81,9 @@ function AboutPage({ items, selected, onNavigate, onClose }) {
           <p className="about-interests">{about.interests.join(' · ')}</p>
           
           <div className="about-cta">
-            <button className="cv-button" onClick={() => onNavigate(contactIndex)}>Go to Contact →</button>
+            <button className="cv-button" onClick={() => onNavigate(contactIndex)} title="Go to the Contact page">
+              Go to Contact →
+            </button>
           </div>
         </aside>
       </div>

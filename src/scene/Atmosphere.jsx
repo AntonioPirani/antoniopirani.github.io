@@ -15,6 +15,23 @@ function effectStyle(visible) {
 }
 
 /**
+ * Light from the monitor spreading onto the desk at night, only while it's on.
+ * @param {object} props
+ * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
+ * @param {boolean} props.monitorOn - Whether the monitor is switched on.
+ */
+export function MonitorGlow({ time, monitorOn }) {
+  return (
+    <img
+      className="effect blend-screen"
+      src={`${DIR}glow_monitor.png`}
+      alt=""
+      style={effectStyle(time === 'night' && monitorOn)}
+    />
+  );
+}
+
+/**
  * Room lighting: darkens and tints the room, and adds sun or moon light.
  * Goes under the monitor screen, so the screen stays bright.
  * All layers are always present; switching fades them in and out.
@@ -37,18 +54,6 @@ function Atmosphere({ time, weather, lightOn }) {
       ))}
       <img className="effect blend-screen lamp" src={`${DIR}light_lamp.png`} alt="" style={effectStyle(lightOn)} />
     </>
-  );
-}
-
-/**
- * Light from the monitor spreading onto the desk at night.
- * Goes above the screen.
- * @param {object} props
- * @param {'day' | 'sunset' | 'night'} props.time - Time of day.
- */
-export function MonitorGlow({ time }) {
-  return (
-    <img className="effect blend-screen" src={`${DIR}glow_monitor.png`} alt="" style={effectStyle(time === 'night')} />
   );
 }
 

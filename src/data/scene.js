@@ -55,3 +55,9 @@ export const lightSwitch = {
   off: '/sprites/switch_off.png',
   x: 513, y: 124, w: 34,
 };
+
+/** The monitor when switched off (dark screen). Same position as one frame of the turn sheets. */
+export const monitorOff = { src: '/sprites/monitor_off.png', x: 327, y: 45, w: 162 };
+
+/** Clickable area over the power button drawn on the monitor. */
+export const powerButton = { x: 485, y: 149, w: 3, h: 6 };

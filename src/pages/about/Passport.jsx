@@ -19,8 +19,20 @@ function Passport({ about }) {
       <div className="passport-body">
         <div className="passport-left">
           <img className="passport-photo" src={about.photo} alt={about.photoAlt} width="120" />
-          <a className="cv-button" href={about.cv.file} download>Download CV</a>
-          <a className="cv-button secondary" href={about.cv.file} target="_blank" rel="noreferrer">View CV</a>
+          <a className="cv-button" href={about.cv.file} download title="Download my CV as a PDF">
+            <img className="cv-button-icon" src="/sprites/icons/download.svg" alt="" width="16" />
+            Download CV
+          </a>
+          <a
+            className="cv-button secondary"
+            href={about.cv.file}
+            target="_blank"
+            rel="noreferrer"
+            title="Open my CV in a new tab"
+          >
+            <img className="cv-button-icon" src="/sprites/icons/scan.svg" alt="" width="16" />
+            View CV
+          </a>
           <p className="cv-info">{about.cv.info}</p>
         </div>
 

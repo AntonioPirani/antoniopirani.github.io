@@ -133,7 +133,9 @@
 /* ===== Buttons (CV and contact) ===== */
 
 .cv-button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0,4rem;
   padding: 0.45rem 0.75rem;
   border: 1px solid #2d6fc7;
   border-radius: 5px;
@@ -151,6 +153,16 @@
   color: #2d6fc7;
 }
 
+.cv-button-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* On the filled blue button, turn the icon white to match the text */
+.cv-button:not(.secondary) .cv-button-icon {
+  filter: brightness(0) invert(1);
+}
+
 .cv-info {
   font-size: 0.75rem;
   color: #5a6478;
@@ -162,7 +174,7 @@
 }
 
 .about-cta .cv-button {
-  display: inline-block;
+  display: inline-flex;
 }
 
 /* ===== Timeline (experience and education) ===== */
