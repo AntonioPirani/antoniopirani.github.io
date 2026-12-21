@@ -23,6 +23,7 @@ function App() {
   const [lightOn, setLightOn] = useState(false);
   const [monitorOn, setMonitorOn] = useState(true);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [cameraMoving, setCameraMoving] = useState(false);
 
   /**
    * Selects a menu entry and remembers it, so its screen overlay stays visible.
@@ -56,6 +57,8 @@ function App() {
     setTimeout(() => {
       setIsOpen(false);
       setIsClosing(false);
+      setCameraMoving(true);
+      setTimeout(() => setCameraMoving(false), 1000); // the zoom-out lasts 1 second
     }, 300);
   }
 
@@ -78,11 +81,12 @@ function App() {
      * @param {KeyboardEvent} e - The key press event.
      */
     function handleKey(e) {
-      if (e.target.tagName === 'BUTTON') return; // let buttons handle their own keys
       if (isOpen) {
         if (e.key === 'Escape') closeItem();
         return;
       }
+      if (cameraMoving) return; // don't change the selection while the camera is zooming out
+      if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return; // Enter on a button presses only the button
       if (e.key === 'ArrowDown') {
         select(selected === null ? 0 : (selected + 1) % menuItems.length);
       } else if (e.key === 'ArrowUp') {
@@ -140,7 +144,9 @@ function App() {
       <MainMenu
         items={menuItems}
         selected={selected}
-        onSelect={select}
+        onSelect={(i) => {
+          if (!cameraMoving) select(i);
+        }}
         onOpen={openItem}
         hidden={isOpen}
         time={shownTime}
