@@ -1,5 +1,3 @@
-import { LOCATION } from '../data/location';
-
 const MINUTE = 60 * 1000;
 
 /**
@@ -34,13 +32,14 @@ export function getTimeOfDay(now, sunrise, sunset) {
 }
 
 /**
- * Fetches the current weather and time of day at LOCATION.
+ * Fetches the current weather and time of day at a location.
+ * @param {{ latitude: number, longitude: number }} location - Where to get the weather for.
  * @returns {Promise<{ time: string, weather: string }>}
  */
-export async function fetchWeather() {
+export async function fetchWeather(location) {
   const url =
     'https://api.open-meteo.com/v1/forecast' +
-    `?latitude=${LOCATION.latitude}&longitude=${LOCATION.longitude}` +
+    `?latitude=${location.latitude}&longitude=${location.longitude}` +
     '&current=weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1';
 
   const response = await fetch(url);

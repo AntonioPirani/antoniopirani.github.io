@@ -3,6 +3,7 @@ import ExplorerWindow from './explorer/ExplorerWindow';
 import ProjectsPage from './projects/ProjectsPage';
 import AboutPage from './about/AboutPage';
 import ContactPage from './contact/ContactPage';
+import OptionsPage from './options/OptionsPage';
 
 /**
  * A temporary page for sections that aren't built yet.
@@ -22,6 +23,7 @@ const PAGES = {
   projects: ProjectsPage,
   about: AboutPage,
   contact: ContactPage,
+  options: OptionsPage,
 };
 
 /**
@@ -32,13 +34,22 @@ const PAGES = {
  * @param {(index: number) => void} props.onNavigate - Switches to another page.
  * @param {() => void} props.onClose - Closes the page.
  * @param {boolean} props.closing - Fades the page out when true.
+ * @param {object} props.settings - Current settings.
+ * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
  */
-function PageHost({ items, selected, onNavigate, onClose, closing }) {
+function PageHost({ items, selected, onNavigate, onClose, closing, settings, onSettingsChange }) {
   const Page = PAGES[items[selected].id] || PlaceholderPage;
 
   return (
     <div className={closing ? 'page-host closing' : 'page-host'}>
-      <Page items={items} selected={selected} onNavigate={onNavigate} onClose={onClose} />
+      <Page
+        items={items}
+        selected={selected}
+        onNavigate={onNavigate}
+        onClose={onClose}
+        settings={settings}
+        onSettingsChange={onSettingsChange}
+      />
     </div>
   );
 }

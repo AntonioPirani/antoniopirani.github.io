@@ -14,3 +14,33 @@ html, body, #root {
   overflow: hidden;
   background: #1a1a1a;
 }
+
+/* Option: reduce motion. Stops the weather and lightning, and makes the zoom instant. */
+.reduce-motion .strip-track,
+.reduce-motion .tiles {
+  animation-play-state: paused !important;
+}
+
+.reduce-motion .flash,
+.reduce-motion .lightning {
+  display: none !important;
+}
+
+.reduce-motion .scene,
+.reduce-motion .sprite {
+  transition: none !important;
+}
+
+.reduce-motion .page-host {
+  animation-delay: 0s !important;
+}
+
+/* Option: skip zoom. The camera jumps instead of flying, and the page appears straight away. */
+.skip-zoom .scene,
+.skip-zoom .sprite {
+  transition: none !important;
+}
+
+.skip-zoom .page-host {
+  animation-delay: 0s !important;
+}

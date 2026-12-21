@@ -1,26 +1,37 @@
 import { useState, useEffect } from 'react';
 import { menuItems } from './data/menuItems';
+import { DEFAULT_SETTINGS } from './data/settings';
+import { LOCATIONS } from './data/location';
 import { fetchWeather } from './utils/weather';
 import { preloadImages } from './utils/preload';
 import Stage from './scene/Stage';
 import Room from './scene/Room';
 import MainMenu from './scene/MainMenu';
-import DebugPanel from './dev/DebugPanel';
 import PageHost from './pages/PageHost';
 
 /**
- * Root component. Holds the menu and weather state and handles keyboard navigation.
+ * Root component. Holds the menu, weather, room and settings state,
+ * and handles keyboard navigation.
  */
 function App() {
   const [selected, setSelected] = useState(null);
+  const [seen, setSeen] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [time, setTime] = useState('day');
   const [weather, setWeather] = useState('clear');
   const [lightOn, setLightOn] = useState(false);
-  const [seen, setSeen] = useState([]);
   const [monitorOn, setMonitorOn] = useState(true);
-  
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+
+  /**
+   * Selects a menu entry and remembers it, so its screen overlay stays visible.
+   * @param {number} i - Index of the entry to select.
+   */
+  function select(i) {
+    setSelected(i);
+    setSeen((list) => (list.includes(i) ? list : [...list, i]));
+  }
 
   /**
    * Opens a menu entry. If the monitor is off, turns it on first, then zooms in.
@@ -49,8 +60,14 @@ function App() {
   }
 
   /**
-   * Preloading runs once
+   * Changes some settings and keeps the others.
+   * @param {object} changes - Only the settings to change, e.g. { weather: 'snowy' }.
    */
+  function updateSettings(changes) {
+    setSettings({ ...settings, ...changes });
+  }
+
+  // Preload all images once, when the page first appears.
   useEffect(() => {
     preloadImages();
   }, []);
@@ -61,7 +78,7 @@ function App() {
      * @param {KeyboardEvent} e - The key press event.
      */
     function handleKey(e) {
-      if (e.target.tagName === 'BUTTON') return; // let buttons handle their own keys, avoids ENTER affecting the light switch
+      if (e.target.tagName === 'BUTTON') return; // let buttons handle their own keys
       if (isOpen) {
         if (e.key === 'Escape') closeItem();
         return;
@@ -80,11 +97,13 @@ function App() {
   }, [selected, isOpen]); // re-create the listener so it always sees the current state
 
   useEffect(() => {
+    const location = LOCATIONS.find((l) => l.id === settings.location) || LOCATIONS[0];
+
     /**
-     * Fetches the weather and updates the window. Keeps the old values on error.
+     * Fetches the weather at the chosen location. Keeps the old values on error.
      */
     function update() {
-      fetchWeather()
+      fetchWeather(location)
         .then((result) => {
           setTime(result.time);
           setWeather(result.weather);
@@ -95,27 +114,28 @@ function App() {
     update();
     const timer = setInterval(update, 15 * 60 * 1000); // refresh every 15 minutes
     return () => clearInterval(timer);
-  }, []);
+  }, [settings.location]); // fetch again when the location changes
 
-    /**
-   * Selects a menu entry and remembers it, so its screen overlay stays visible.
-   * @param {number} i - Index of the entry to select.
-   */
-  function select(i) {
-    setSelected(i);
-    setSeen((list) => (list.includes(i) ? list : [...list, i]));
-  }
+  // What the room shows: the real values, or the visitor's choice from Options.
+  const shownTime = settings.time === 'live' ? time : settings.time;
+  const shownWeather = settings.weather === 'live' ? weather : settings.weather;
+  const stageClass = [settings.reduceMotion && 'reduce-motion', settings.skipZoom && 'skip-zoom']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <Stage>
-      <Room 
-        items={menuItems} 
-        selected={selected} 
-        seen={seen} 
-        time={time} weather={weather} 
-        lightOn={lightOn} onToggleLight={() => setLightOn(!lightOn)} 
-        zoomed={isOpen} 
-        monitorOn={monitorOn} onTogglePower={() => setMonitorOn(!monitorOn)} 
+    <Stage className={stageClass}>
+      <Room
+        items={menuItems}
+        selected={selected}
+        seen={seen}
+        time={shownTime}
+        weather={shownWeather}
+        lightOn={lightOn}
+        onToggleLight={() => setLightOn(!lightOn)}
+        zoomed={isOpen}
+        monitorOn={monitorOn}
+        onTogglePower={() => setMonitorOn(!monitorOn)}
       />
       <MainMenu
         items={menuItems}
@@ -123,26 +143,19 @@ function App() {
         onSelect={select}
         onOpen={openItem}
         hidden={isOpen}
-        time={time}
-        lightOn={lightOn}
-        onToggleLight={() => setLightOn(!lightOn)}
+        time={shownTime}
       />
       {isOpen && (
-      <PageHost
+        <PageHost
           items={menuItems}
           selected={selected}
           onNavigate={select}
           onClose={closeItem}
           closing={isClosing}
+          settings={settings}
+          onSettingsChange={updateSettings}
         />
       )}
-      {/* TODO: remove this and put it in the options tab */}
-      <a className="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
-        Weather data by Open-Meteo
-      </a>
-      {/*import.meta.env.DEV && (
-        <DebugPanel time={time} weather={weather} onTime={setTime} onWeather={setWeather} />
-      )*/}
     </Stage>
   );
 }

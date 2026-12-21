@@ -1,0 +1,175 @@
+.options {
+  max-width: 72rem;
+  line-height: 1.5;
+}
+
+/* Every section separated by a line */
+.options-section {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border, #c3cbd8);
+}
+
+.options-section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.options-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: var(--heading, #1d3556);
+}
+
+.options-field {
+  margin-bottom: 1.25rem;
+}
+
+.options-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted, #5a6478);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Weather, time of day and location side by side */
+.options-world-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+/* Option buttons */
+.option-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.option-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--input-border, #9aa6b8);
+  border-radius: 8px;
+  background: var(--toolbar-bg, #dde3ec);
+  color: var(--text, #1f2433);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option-button:hover {
+  border-color: var(--text-muted, #5a6478);
+}
+
+.option-button.selected {
+  background: transparent;
+  border-color: #1d9e75;
+  font-weight: 600;
+}
+
+/* Location */
+.options-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--input-border, #9aa6b8);
+  border-radius: 8px;
+  background: var(--toolbar-bg, #dde3ec);
+}
+
+.options-select {
+  min-width: 10rem;
+  border: none;
+  background: transparent;
+  color: var(--text, #1f2433);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Reset button */
+.options-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #d9534f;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.options-reset img {
+  filter: brightness(0) invert(1);
+}
+
+/* Settings: checkbox right after its label */
+.options-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.options-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* Achievements */
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.5rem;
+  border: 1px dashed var(--input-border, #9aa6b8);
+  border-radius: 6px;
+  color: var(--text-muted, #5a6478);
+  text-align: center;
+}
+
+.achievement-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--toolbar-bg, #dde3ec);
+  font-family: 'Pixel', monospace;
+  font-size: 0.9rem;
+}
+
+/* Credits */
+.options-section p {
+  margin-bottom: 0.4rem;
+}
+
+.options-section a {
+  color: var(--accent, #2d6fc7);
+}
+
+.options-version {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #5a6478);
+}
