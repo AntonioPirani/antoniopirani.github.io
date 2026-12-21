@@ -67,7 +67,7 @@ function App() {
    * @param {object} changes - Only the settings to change, e.g. { weather: 'snowy' }.
    */
   function updateSettings(changes) {
-    setSettings({ ...settings, ...changes });
+    setSettings((current) => ({ ...current, ...changes })); // always merge into the latest settings
   }
 
   // Preload all images once, when the page first appears.
@@ -138,6 +138,7 @@ function App() {
         lightOn={lightOn}
         onToggleLight={() => setLightOn(!lightOn)}
         zoomed={isOpen}
+        cameraMoving={cameraMoving}
         monitorOn={monitorOn}
         onTogglePower={() => setMonitorOn(!monitorOn)}
       />

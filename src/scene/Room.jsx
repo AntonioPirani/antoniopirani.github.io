@@ -51,12 +51,15 @@ function Sprite({ src, area, className = '' }) {
  * @param {boolean} props.lightOn - Whether the ceiling light is on.
  * @param {() => void} props.onToggleLight - Called when the light switch is clicked.
  * @param {boolean} props.zoomed - Whether the camera is zoomed into the selected window.
+ * @param {boolean} props.cameraMoving - Whether the camera is zooming back out.
  * @param {boolean} props.monitorOn - Whether the monitor is switched on.
  * @param {() => void} props.onTogglePower - Called when the monitor's power button is clicked.
  */
-function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed, monitorOn, onTogglePower }) {
+function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed, cameraMoving, monitorOn, onTogglePower }) {
   const cameraStyle = zoomStyle(selected !== null ? items[selected].area : zoomArea);
-  const sceneClass = ['scene', zoomed && 'zoomed', !monitorOn && 'monitor-off'].filter(Boolean).join(' ');
+  const sceneClass = ['scene', zoomed && 'zoomed', cameraMoving && 'camera-moving', !monitorOn && 'monitor-off']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={sceneClass} style={cameraStyle}>

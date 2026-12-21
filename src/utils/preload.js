@@ -4,7 +4,7 @@ const DIR = '/sprites/window/';
 const TIMES = ['day', 'sunset', 'night'];
 
 /**
- * Lists every image the window can show.
+ * Lists every image the window and the room lighting can show.
  * @returns {string[]} Image paths.
  */
 function windowImages() {
@@ -19,8 +19,10 @@ function windowImages() {
       `${DIR}clouds_${time}_big.png`,
       `${DIR}clouds_${time}_covered.png`,
       `${DIR}fog_${time}.png`,
-      `${DIR}effects/dark_${time}.png`,
-      `${DIR}effects/light_${time}.png`,
+      `${DIR}lighting/dark_${time}.png`,
+      `${DIR}lighting/covered_${time}.png`,
+      `${DIR}lighting/light_${time}.png`,
+      `${DIR}lighting/lamp_${time}.png`,
     );
   }
   list.push(
@@ -31,20 +33,36 @@ function windowImages() {
     `${DIR}lightning_a.png`,
     `${DIR}lightning_b.png`,
     `${DIR}snow_sill.png`,
-    `${DIR}effects/filter_covered.png`,
-    `${DIR}effects/glow_monitor.png`,
-    '/sprites/switch_on.png',
-    `${DIR}effects/light_lamp.png`,
+    `${DIR}lighting/glow_monitor.png`,
   );
   return list;
 }
 
 /**
- * Downloads the screen previews and all window images in the background,
- * so they show instantly the first time they are needed.
+ * Lists the room images that aren't visible on load: the switch's "on" state,
+ * the switched-off monitor, and the sprite sheets used during the zoom.
+ * @returns {string[]} Image paths.
+ */
+function roomImages() {
+  return [
+    '/sprites/switch_on.png',
+    '/sprites/monitor_off.png',
+    '/sprites/screens/animation/monitor_turn.png',
+    '/sprites/screens/animation/screen_turn.png',
+  ];
+}
+
+/**
+ * Downloads the screen previews, the turning windows, and all room and window images
+ * in the background, so they show instantly the first time they are needed.
  */
 export function preloadImages() {
-  const all = [...menuItems.map((item) => item.preview), ...windowImages()];
+  const all = [
+    ...menuItems.map((item) => item.preview),
+    ...menuItems.map((item) => item.turn),
+    ...roomImages(),
+    ...windowImages(),
+  ];
   for (const src of all) {
     const img = new Image();
     img.src = src;

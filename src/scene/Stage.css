@@ -3,6 +3,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overflow: clip; /* like hidden, but focus or scrollIntoView can't scroll the stage sideways */
   container-type: size;
   background: #d9dee6;   /* your wall colour */
 }

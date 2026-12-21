@@ -1,17 +1,6 @@
 .effect {
   position: absolute;
   height: auto;
-  image-rendering: pixelated;
   pointer-events: none;
-  transition: opacity 1.5s ease;
-}
-
-.blend-multiply {
-  mix-blend-mode: multiply;
-  background: #fff;
-}
-
-.blend-screen {
-  mix-blend-mode: screen;
-  background: #000;
+  transition: opacity 1.5s ease, visibility 1.5s;
 }
