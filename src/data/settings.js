@@ -4,7 +4,7 @@ export const DEFAULT_SETTINGS = {
   time: 'live',
   location: 'klu',
   theme: 'auto',            // 'light' | 'dark' | 'auto'
-  themeFollowsRoom: false,   // Auto: true = follows the room, false = follows the PC
+  themeFollowsRoom: false,  // Auto: true = follows the room, false = follows the PC
   reduceMotion: false,
   skipZoom: false,
   lightEffect: false,

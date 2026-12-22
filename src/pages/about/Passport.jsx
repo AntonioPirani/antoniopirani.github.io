@@ -3,8 +3,9 @@
  * photo and CV buttons on the left, personal fields on the right.
  * @param {object} props
  * @param {object} props.about - The content from data/about.js.
+ * @param {(action: object) => void} props.onReport - Tells the achievements what the visitor did.
  */
-function Passport({ about }) {
+function Passport({ about, onReport }) {
   const name = about.passport.find((f) => f.label === 'Name').value;
   const [first, ...rest] = name.toUpperCase().split(' ');
   const mrz = `P<PORTFOLIO<<${rest.join('<')}<<${first}`.padEnd(44, '<');
@@ -19,7 +20,7 @@ function Passport({ about }) {
       <div className="passport-body">
         <div className="passport-left">
           <img className="passport-photo" src={about.photo} alt={about.photoAlt} width="120" />
-          <a className="cv-button" href={about.cv.file} download title="Download my CV as a PDF">
+          <a className="cv-button" href={about.cv.file} download title="Download my CV as a PDF" onClick={() => onReport({ type: 'cv' })}>
             <img className="cv-button-icon" src="/sprites/icons/download.svg" alt="" width="16" />
             Download CV
           </a>
@@ -29,6 +30,7 @@ function Passport({ about }) {
             target="_blank"
             rel="noreferrer"
             title="Open my CV in a new tab"
+            onClick={() => onReport({ type: 'cv' })}
           >
             <img className="cv-button-icon" src="/sprites/icons/scan.svg" alt="" width="16" />
             View CV

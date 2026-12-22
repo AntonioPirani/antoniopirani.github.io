@@ -29,8 +29,9 @@ function Timeline({ entries }) {
  * @param {number} props.selected - Index of this page in items.
  * @param {(index: number) => void} props.onNavigate - Switches to another page.
  * @param {() => void} props.onClose - Closes the explorer.
+ * @param {(action: object) => void} props.onReport - Tells the achievements what the visitor did.
  */
-function AboutPage({ items, selected, onNavigate, onClose }) {
+function AboutPage({ items, selected, onNavigate, onClose, onReport }) {
   const contactIndex = items.findIndex((item) => item.id === 'contact');
 
   return (
@@ -44,7 +45,7 @@ function AboutPage({ items, selected, onNavigate, onClose }) {
     >
       <div className="about">
         <div className="about-main">
-          <Passport about={about} />
+          <Passport about={about} onReport={onReport} />
 
           <h2>About</h2>
           {about.bio.map((paragraph, i) => (

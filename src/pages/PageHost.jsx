@@ -37,8 +37,10 @@ const PAGES = {
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
  * @param {object} props.live - Last weather from the service, for the Live status in Options.
+ * @param {string[]} props.unlocked - Ids of the unlocked achievements.
+ * @param {(action: object) => void} props.onReport - Tells the achievements what the visitor did.
  */
-function PageHost({ items, selected, onNavigate, onClose, closing, settings, onSettingsChange, live }) {
+function PageHost({ items, selected, onNavigate, onClose, closing, settings, onSettingsChange, live, unlocked, onReport }) {
   const Page = PAGES[items[selected].id] || PlaceholderPage;
 
   return (
@@ -51,6 +53,8 @@ function PageHost({ items, selected, onNavigate, onClose, closing, settings, onS
         settings={settings}
         onSettingsChange={onSettingsChange}
         live={live}
+        unlocked={unlocked}
+        onReport={onReport}
       />
     </div>
   );

@@ -4,12 +4,12 @@ import ExplorerWindow from '../explorer/ExplorerWindow';
 import { LOCATIONS } from '../../data/location';
 import { DEFAULT_SETTINGS } from '../../data/settings';
 import { version } from '../../../package.json';
+import { ACHIEVEMENTS } from '../../data/achievements';
 
 const ICONS = '/sprites/icons/options/';
 const WEATHERS = ['live', 'clear', 'cloudy', 'covered', 'rainy', 'snowy', 'storm', 'fog'];
 const TIMES = ['live', 'day', 'sunset', 'night'];
 const THEMES = ['light', 'dark', 'auto'];
-const ACHIEVEMENT_SLOTS = 3;
 const BUILD_DATE = import.meta.env.VITE_BUILD_DATE;
 
 /** Tabs at the top of the page, in order. */
@@ -80,6 +80,12 @@ function Toggle({ label, description, checked, onChange, disabled = false }) {
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            onChange(!checked); // Enter works like Space
+          }
+        }}
       />
       <span>{label}</span>
       {description && <span className="options-hint">{description}</span>}
@@ -283,17 +289,43 @@ function WorldTab({ settings, onSettingsChange, live }) {
   );
 }
 
-/** Achievements tab: placeholders for now. */
-function AchievementsTab() {
+/**
+ * Achievements tab: every achievement, greyed out until it's unlocked.
+ * The secret one stays hidden until it's unlocked.
+ * @param {object} props
+ * @param {string[]} props.unlocked - Ids of the unlocked achievements.
+ */
+function AchievementsTab({ unlocked }) {
+  const regular = ACHIEVEMENTS.filter((a) => !a.secret);
+  const regularDone = regular.filter((a) => unlocked.includes(a.id)).length;
+
   return (
-    <ul className="achievements">
-      {Array.from({ length: ACHIEVEMENT_SLOTS }, (_, i) => (
-        <li key={i} className="achievement">
-          <span className="achievement-icon" aria-hidden="true">?</span>
-          <span>????</span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <p className="options-hint">
+        {regularDone} of {regular.length} unlocked
+      </p>
+      <ul className="achievements">
+        {ACHIEVEMENTS.map((achievement) => {
+          const done = unlocked.includes(achievement.id);
+          const hidden = achievement.secret && !done;
+          const className = ['achievement', done && 'unlocked', achievement.secret && 'secret']
+            .filter(Boolean)
+            .join(' ');
+
+          return (
+            <li key={achievement.id} className={className}>
+              <span className="achievement-icon">
+                {hidden ? '?' : <img src={achievement.icon} alt="" width="20" />}
+              </span>
+              <strong>{hidden ? 'Secret' : achievement.label}</strong>
+              <span className="options-hint">
+                {hidden ? '???' : achievement.description}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 
@@ -372,7 +404,7 @@ function AboutTab() {
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
  * @param {object} props.live - Last weather from the service
  */
-function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange, live }) {
+function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange, live, unlocked }) {
   const [tab, setTab] = useState('general');
   const current = TABS.find((t) => t.id === tab);
   const goHome = tab !== 'general' ? () => setTab('general') : undefined;
@@ -408,7 +440,7 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
         <div id="options-panel" role="tabpanel" aria-labelledby={`options-tab-${tab}`}>
           {tab === 'general' && <GeneralTab settings={settings} onSettingsChange={onSettingsChange} />}
           {tab === 'world' && <WorldTab settings={settings} onSettingsChange={onSettingsChange} live={live} />}
-          {tab === 'achievements' && <AchievementsTab />}
+          {tab === 'achievements' && <AchievementsTab unlocked={unlocked} />}
           {tab === 'about' && <AboutTab />}
         </div>
       </div>

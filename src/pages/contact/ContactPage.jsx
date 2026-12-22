@@ -27,8 +27,9 @@ function shortUrl(url) {
  * @param {() => void} [props.onBack] - History back.
  * @param {() => void} [props.onForward] - History forward.
  * @param {() => void} props.onClose - Closes the explorer.
+ * @param {(action: object) => void} props.onReport - Tells the achievements what the visitor did
  */
-function ContactPage({ items, selected, onNavigate, onBack, onForward, onClose }) {
+function ContactPage({ items, selected, onNavigate, onBack, onForward, onClose, onReport }) {
   const [copied, setCopied] = useState(false);
 
   /** Copies the email address and shows "Copied" for a moment. */
@@ -104,6 +105,7 @@ function ContactPage({ items, selected, onNavigate, onBack, onForward, onClose }
               href={about.cv.file}
               download
               title="Download my CV as a PDF"
+              onClick={() => onReport({ type: 'cv' })}
             >
               <img className="contact-button-icon" src={`${ICONS}download.svg`} alt="download cv icon" width="16" />
               Download CV

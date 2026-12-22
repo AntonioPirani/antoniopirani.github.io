@@ -8,6 +8,8 @@ import Stage from './scene/Stage';
 import Room from './scene/Room';
 import MainMenu from './scene/MainMenu';
 import PageHost from './pages/PageHost';
+import { useAchievements } from './hooks/useAchievements';
+import AchievementToast from './scene/AchievementToast';
 
 /**
  * Root component. Holds the menu, weather, room and settings state,
@@ -29,6 +31,7 @@ function App() {
   );
   // Last answer of the weather service: for which location, when, and whether it failed.
   const [live, setLive] = useState({ location: null, temperature: null, updatedAt: null, error: false });
+  const achievements = useAchievements();
 
   // Follows the PC's light/dark setting, also when it changes while the page is open.
   useEffect(() => {
@@ -52,6 +55,7 @@ function App() {
    * @param {number} i - Index of the entry to open.
    */
   function openItem(i) {
+    achievements.report({ type: 'open', page: menuItems[i].id });
     select(i);
     if (monitorOn) {
       setIsOpen(true);
@@ -76,11 +80,21 @@ function App() {
   }
 
   /**
+   * Switches to another page from the explorer's sidebar.
+   * @param {number} i - Index of the page to show.
+   */
+  function navigate(i) {
+    select(i);
+    achievements.report({ type: 'open', page: menuItems[i].id });
+  }
+
+  /**
    * Changes some settings and keeps the others.
    * @param {object} changes - Only the settings to change, e.g. { weather: 'snowy' }.
    */
   function updateSettings(changes) {
     setSettings((current) => ({ ...current, ...changes })); // always merge into the latest settings
+    achievements.report({ type: 'settings', changes });
   }
 
   // Preload all images once, when the page first appears.
@@ -163,11 +177,17 @@ function App() {
         time={shownTime}
         weather={shownWeather}
         lightOn={lightOn}
-        onToggleLight={() => setLightOn(!lightOn)}
+        onToggleLight={() => {
+          setLightOn(!lightOn);
+          achievements.report({ type: 'light', on: !lightOn, time: shownTime });
+        }}
         zoomed={isOpen}
         cameraMoving={cameraMoving}
         monitorOn={monitorOn}
-        onTogglePower={() => setMonitorOn(!monitorOn)}
+        onTogglePower={() => {
+          setMonitorOn(!monitorOn);
+          achievements.report({ type: 'monitor', on: !monitorOn });
+        }}
       />
       <MainMenu
         items={menuItems}
@@ -183,12 +203,21 @@ function App() {
         <PageHost
           items={menuItems}
           selected={selected}
-          onNavigate={select}
+          onNavigate={navigate}
           onClose={closeItem}
           closing={isClosing}
           settings={settings}
           onSettingsChange={updateSettings}
           live={liveInfo}
+          unlocked={achievements.unlocked}
+          onReport={achievements.report}
+        />
+      )}
+      {achievements.toast && (
+        <AchievementToast
+          key={achievements.toast}
+          id={achievements.toast}
+          onDone={achievements.dismiss}
         />
       )}
     </Stage>
