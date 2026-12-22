@@ -149,6 +149,14 @@ function GeneralTab({ settings, onSettingsChange }) {
             onChange={(skipZoom) => onSettingsChange({ skipZoom })}
           />
         </Field>
+        <Field label="Performance">
+          <Toggle
+            label="Light effects"
+            description="Fewer layers and no fades in the room. Try it if the page stutters."
+            checked={settings.lightEffects}
+            onChange={(lightEffects) => onSettingsChange({ lightEffects })}
+          />
+        </Field>
       </div>
 
       <aside className="options-card">
@@ -169,12 +177,43 @@ function GeneralTab({ settings, onSettingsChange }) {
 }
 
 /**
+ * One line saying whether the real weather arrived, and what it is.
+ * @param {object} props
+ * @param {object} props.live - Last weather from the service (see App).
+ * @param {string} props.locationLabel - Name of the chosen location.
+ */
+function LiveStatus({ live, locationLabel }) {
+  if (live.loading) {
+    return <p className="live-status loading">Loading the weather for {locationLabel}…</p>;
+  }
+  if (live.error) {
+    return (
+      <p className="live-status error">
+        Couldn't reach Open-Meteo. The room keeps the last weather it got.
+      </p>
+    );
+  }
+
+  const updated = live.updatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', });
+  return (
+    <p className="live-status ok">
+      <span>
+        {locationLabel}: {capitalize(live.weather)}, {live.temperature} °C, {capitalize(live.time)}
+      </span>
+      <span className="options-hint">Updated at {updated}</span>
+    </p>
+  );
+}
+
+/**
  * World tab: weather, time of day and location on the left, what "Live" means on the right.
  * @param {object} props
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
+ * @param {object} props.live - Last weather from the service.
  */
-function WorldTab({ settings, onSettingsChange }) {
+function WorldTab({ settings, onSettingsChange, live }) {
+  const location = LOCATIONS.find((l) => l.id === settings.location) || LOCATIONS[0];
   /** Puts weather, time and location back to their defaults. */
   function resetWorld() {
     onSettingsChange({
@@ -238,6 +277,7 @@ function WorldTab({ settings, onSettingsChange }) {
           With <strong>Live</strong>, the room shows the real weather and time of day at the chosen
           location, updated every 15 minutes.
         </p>
+        <LiveStatus live={live} locationLabel={location.label} />
       </aside>
     </div>
   );
@@ -330,8 +370,9 @@ function AboutTab() {
  * @param {() => void} props.onClose - Closes the explorer.
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
+ * @param {object} props.live - Last weather from the service
  */
-function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange }) {
+function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange, live }) {
   const [tab, setTab] = useState('general');
   const current = TABS.find((t) => t.id === tab);
   const goHome = tab !== 'general' ? () => setTab('general') : undefined;
@@ -366,7 +407,7 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
 
         <div id="options-panel" role="tabpanel" aria-labelledby={`options-tab-${tab}`}>
           {tab === 'general' && <GeneralTab settings={settings} onSettingsChange={onSettingsChange} />}
-          {tab === 'world' && <WorldTab settings={settings} onSettingsChange={onSettingsChange} />}
+          {tab === 'world' && <WorldTab settings={settings} onSettingsChange={onSettingsChange} live={live} />}
           {tab === 'achievements' && <AchievementsTab />}
           {tab === 'about' && <AboutTab />}
         </div>

@@ -242,6 +242,27 @@
   text-align: center;
 }
 
+/* ===== Live status ===== */
+
+.live-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid var(--status);
+  border-radius: 4px;
+  background: var(--content-bg);
+}
+
+.live-status.ok { --status: #1d9e75; }
+.live-status.loading { --status: #e0a800; }
+.live-status.error { --status: #d9534f; }
+
+.live-status .options-hint {
+  margin: 0;
+}
+
 /* ===== Achievements ===== */
 
 .achievements {

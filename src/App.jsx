@@ -27,6 +27,8 @@ function App() {
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia('(prefers-color-scheme: dark)').matches
   );
+  // Last answer of the weather service: for which location, when, and whether it failed.
+  const [live, setLive] = useState({ location: null, temperature: null, updatedAt: null, error: false });
 
   // Follows the PC's light/dark setting, also when it changes while the page is open.
   useEffect(() => {
@@ -122,8 +124,12 @@ function App() {
         .then((result) => {
           setTime(result.time);
           setWeather(result.weather);
+          setLive({ location: location.id, temperature: result.temperature, updatedAt: new Date(), error: false });
         })
-        .catch((error) => console.warn(error));
+        .catch((error) => {
+          console.warn(error);
+          setLive((current) => ({ ...current, location: location.id, error: true }));
+        });
     }
 
     update();
@@ -134,7 +140,9 @@ function App() {
   // What the room shows: the real values, or the visitor's choice from Options.
   const shownTime = settings.time === 'live' ? time : settings.time;
   const shownWeather = settings.weather === 'live' ? weather : settings.weather;
-  
+  // Everything the Options page needs to show the Live status.
+  const liveInfo = { ...live, time, weather, loading: live.location !== settings.location };
+
   // Theme of the pages: the visitor's choice, or with Auto the room's time or the PC's setting.
   let theme = settings.theme;
   if (theme === 'auto') {
@@ -142,7 +150,7 @@ function App() {
     theme = dark ? 'dark' : 'light';
   } 
   
-  const stageClass = [settings.reduceMotion && 'reduce-motion', settings.skipZoom && 'skip-zoom']
+  const stageClass = [settings.reduceMotion && 'reduce-motion', settings.skipZoom && 'skip-zoom', settings.lightEffects && 'light-effects',]
     .filter(Boolean)
     .join(' ');
 
@@ -180,6 +188,7 @@ function App() {
           closing={isClosing}
           settings={settings}
           onSettingsChange={updateSettings}
+          live={liveInfo}
         />
       )}
     </Stage>

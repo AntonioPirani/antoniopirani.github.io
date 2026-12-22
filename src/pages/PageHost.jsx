@@ -36,8 +36,9 @@ const PAGES = {
  * @param {boolean} props.closing - Fades the page out when true.
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
+ * @param {object} props.live - Last weather from the service, for the Live status in Options.
  */
-function PageHost({ items, selected, onNavigate, onClose, closing, settings, onSettingsChange }) {
+function PageHost({ items, selected, onNavigate, onClose, closing, settings, onSettingsChange, live }) {
   const Page = PAGES[items[selected].id] || PlaceholderPage;
 
   return (
@@ -49,6 +50,7 @@ function PageHost({ items, selected, onNavigate, onClose, closing, settings, onS
         onClose={onClose}
         settings={settings}
         onSettingsChange={onSettingsChange}
+        live={live}
       />
     </div>
   );

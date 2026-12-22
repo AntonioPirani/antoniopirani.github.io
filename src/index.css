@@ -92,3 +92,21 @@ html, body, #root {
 .reduce-motion .main-menu {
   transition-delay: 0s;
 }
+
+/* Option: light effects. Fewer layers and no fades in the room, for slower PCs. */
+.light-effects .tiles + .tiles,
+.light-effects .strip-track + .strip-track {
+  display: none; /* one rain/snow layer and one cloud strip instead of two */
+}
+
+.light-effects .fade-in {
+  animation: none; /* the new window view appears at once */
+}
+
+.light-effects .window-state:not(.fade-in) {
+  display: none; /* and the old one goes away at once */
+}
+
+.light-effects .effect:not(.lamp) {
+  transition: none; /* room lighting switches instantly; the lamp keeps its top-down effect */
+}
