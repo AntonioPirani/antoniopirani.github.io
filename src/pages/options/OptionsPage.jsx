@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './OptionsPage.css';
 import ExplorerWindow from '../explorer/ExplorerWindow';
 import { LOCATIONS } from '../../data/location';
@@ -7,8 +8,24 @@ import { version } from '../../../package.json';
 const ICONS = '/sprites/icons/options/';
 const WEATHERS = ['live', 'clear', 'cloudy', 'covered', 'rainy', 'snowy', 'storm', 'fog'];
 const TIMES = ['live', 'day', 'sunset', 'night'];
-const ACHIEVEMENT_SLOTS = 3;
 const THEMES = ['light', 'dark', 'auto'];
+const ACHIEVEMENT_SLOTS = 3;
+const BUILD_DATE = import.meta.env.VITE_BUILD_DATE;
+
+/** Tabs at the top of the page, in order. */
+const TABS = [
+  { id: 'general', label: 'General' },
+  { id: 'world', label: 'World' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'about', label: 'About this PC' },
+];
+
+/** Keys that work on the start screen and in the pages. */
+const SHORTCUTS = [
+  { keys: ['↑', '↓'], action: 'Choose a menu entry' },
+  { keys: ['Enter'], action: 'Open the chosen entry' },
+  { keys: ['Esc'], action: 'Close the page and go back to the room' },
+];
 
 /**
  * Makes the first letter of a word uppercase, for labels.
@@ -47,32 +64,117 @@ function OptionButtons({ options, value, onChange, label }) {
 }
 
 /**
- * A setting with its label and a checkbox right after it.
+ * A checkbox with its label and, below it, a short explanation.
  * @param {object} props
- * @param {string} props.label - Text of the setting.
+ * @param {string} props.label - Name of the setting.
+ * @param {string} [props.description] - What the setting does.
  * @param {boolean} props.checked - Whether it's on.
  * @param {(checked: boolean) => void} props.onChange - Called with the new value.
+ * @param {boolean} [props.disabled] - Greys it out and blocks clicks
  */
-function Toggle({ label, checked, onChange }) {
+function Toggle({ label, description, checked, onChange, disabled = false }) {
   return (
     <label className="options-toggle">
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+      />
       <span>{label}</span>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      {description && <span className="options-hint">{description}</span>}
     </label>
   );
 }
 
 /**
- * The Options page: settings, world settings, achievements and credits.
+ * One setting: a small title, an optional explanation, then its controls.
  * @param {object} props
- * @param {{ id: string, label: string }[]} props.items - Pages for the sidebar.
- * @param {number} props.selected - Index of this page in items.
- * @param {(index: number) => void} props.onNavigate - Switches page.
- * @param {() => void} props.onClose - Closes the explorer.
+ * @param {string} props.label - Title of the setting.
+ * @param {string} [props.hint] - What the setting does.
+ * @param {string} [props.htmlFor] - Id of the input the title belongs to, if any.
+ * @param {React.ReactNode} props.children - The controls.
+ */
+function Field({ label, hint, htmlFor, children }) {
+  return (
+    <div className="options-field">
+      {htmlFor ? (
+        <label className="options-label" htmlFor={htmlFor}>{label}</label>
+      ) : (
+        <p className="options-label">{label}</p>
+      )}
+      {hint && <p className="options-hint">{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+/**
+ * General tab: theme and motion on the left, keyboard shortcuts on the right.
+ * @param {object} props
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
  */
-function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange }) {
+function GeneralTab({ settings, onSettingsChange }) {
+  return (
+    <div className="options-columns">
+      <div>
+        <Field label="Theme">
+          <OptionButtons
+            label="Theme"
+            options={THEMES}
+            value={settings.theme}
+            onChange={(theme) => onSettingsChange({ theme })}
+          />
+          <Toggle
+            label="Follow the room"
+            description="On: follows the room's time of day. Off: follows your PC's setting. Only for Auto."
+            checked={settings.themeFollowsRoom}
+            disabled={settings.theme !== 'auto'}
+            onChange={(themeFollowsRoom) => onSettingsChange({ themeFollowsRoom })}
+          />
+        </Field>
+
+        <Field label="Motion">
+          <Toggle
+            label="Reduce motion"
+            description="Stops rain, snow, clouds and lightning, and makes the zoom instant."
+            checked={settings.reduceMotion}
+            onChange={(reduceMotion) => onSettingsChange({ reduceMotion })}
+          />
+          <Toggle
+            label="Skip zoom"
+            description="The camera jumps straight to the page instead of flying to the monitor."
+            checked={settings.skipZoom}
+            onChange={(skipZoom) => onSettingsChange({ skipZoom })}
+          />
+        </Field>
+      </div>
+
+      <aside className="options-card">
+        <h3>Keyboard shortcuts</h3>
+        <dl className="shortcuts">
+          {SHORTCUTS.map((shortcut) => (
+            <div key={shortcut.action} className="shortcut">
+              <dt>
+                {shortcut.keys.map((key) => <kbd key={key}>{key}</kbd>)}
+              </dt>
+              <dd>{shortcut.action}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  );
+}
+
+/**
+ * World tab: weather, time of day and location on the left, what "Live" means on the right.
+ * @param {object} props
+ * @param {object} props.settings - Current settings.
+ * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
+ */
+function WorldTab({ settings, onSettingsChange }) {
   /** Puts weather, time and location back to their defaults. */
   function resetWorld() {
     onSettingsChange({
@@ -83,118 +185,126 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
   }
 
   return (
-    <ExplorerWindow
-      title="Options"
-      path={[{ label: 'Options' }]}
-      items={items}
-      selected={selected}
-      onNavigate={onNavigate}
-      onClose={onClose}
-    >
-      <div className="options">
-        <section className="options-section">
-          <h2>Settings</h2>
-          <Toggle
-            label="Reduce motion"
-            checked={settings.reduceMotion}
-            onChange={(reduceMotion) => onSettingsChange({ reduceMotion })}
+    <div className="options-columns">
+      <div>
+        <Field label="Weather" hint="What the window shows outside.">
+          <OptionButtons
+            label="Weather"
+            options={WEATHERS}
+            value={settings.weather}
+            onChange={(weather) => onSettingsChange({ weather })}
           />
-          <Toggle
-            label="Skip zoom"
-            checked={settings.skipZoom}
-            onChange={(skipZoom) => onSettingsChange({ skipZoom })}
+        </Field>
+
+        <Field label="Time of day" hint="Changes the sky and the light in the room.">
+          <OptionButtons
+            label="Time of day"
+            options={TIMES}
+            value={settings.time}
+            onChange={(time) => onSettingsChange({ time })}
           />
-          <div className="options-field options-theme">
-            <p className="options-label">Theme</p>
-            <OptionButtons
-              label="Theme"
-              options={THEMES}
-              value={settings.theme}
-              onChange={(theme) => onSettingsChange({ theme })}
-            />
-            {settings.theme === 'auto' && (
-              <Toggle
-                label="Follow the room's time of day (off: follow your PC)"
-                checked={settings.themeFollowsRoom}
-                onChange={(themeFollowsRoom) => onSettingsChange({ themeFollowsRoom })}
-              />
-            )}
+        </Field>
+
+        <Field label="Location" hint="Whose real weather and time Live uses." htmlFor="options-location">
+          <div className="options-select-wrap">
+            <img src={`${ICONS}location.svg`} alt="" width="16" />
+            <select
+              id="options-location"
+              className="options-select"
+              value={settings.location}
+              onChange={(e) => onSettingsChange({ location: e.target.value })}
+              title="Choose whose weather the window shows"
+            >
+              {LOCATIONS.map((location) => (
+                <option key={location.id} value={location.id}>{location.label}</option>
+              ))}
+            </select>
           </div>
-        </section>
+        </Field>
 
-        <section className="options-section">
-          <h2>World settings</h2>
-          <div className="options-field">
-            <p className="options-label">Weather</p>
-            <OptionButtons
-              label="Weather"
-              options={WEATHERS}
-              value={settings.weather}
-              onChange={(weather) => onSettingsChange({ weather })}
-            />
-          </div>
+        <button
+          className="options-reset"
+          onClick={resetWorld}
+          title="Set weather, time and location back to default"
+        >
+          <img src={`${ICONS}reset.svg`} alt="" width="16" />
+          Reset to default
+        </button>
+      </div>
 
-          <div className="options-field">
-            <p className="options-label">Time of day</p>
-            <OptionButtons
-              label="Time of day"
-              options={TIMES}
-              value={settings.time}
-              onChange={(time) => onSettingsChange({ time })}
-            />
-          </div>
+      <aside className="options-card">
+        <h3>What is Live?</h3>
+        <p>
+          With <strong>Live</strong>, the room shows the real weather and time of day at the chosen
+          location, updated every 15 minutes.
+        </p>
+      </aside>
+    </div>
+  );
+}
 
-          <div className="options-field">
-            <label className="options-label" htmlFor="options-location">Location</label>
-            <div className="options-select-wrap">
-              <img src={`${ICONS}location.svg`} alt="" width="16" />
-              <select
-                id="options-location"
-                className="options-select"
-                value={settings.location}
-                onChange={(e) => onSettingsChange({ location: e.target.value })}
-                title="Choose whose weather the window shows"
-              >
-                {LOCATIONS.map((location) => (
-                  <option key={location.id} value={location.id}>{location.label}</option>
-                ))}
-              </select>
-            </div>
-          </div>
+/** Achievements tab: placeholders for now. */
+function AchievementsTab() {
+  return (
+    <ul className="achievements">
+      {Array.from({ length: ACHIEVEMENT_SLOTS }, (_, i) => (
+        <li key={i} className="achievement">
+          <span className="achievement-icon" aria-hidden="true">?</span>
+          <span>????</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-          <button
-            className="options-reset"
-            onClick={resetWorld}
-            title="Set weather, time and location back to default"
-          >
-            <img src={`${ICONS}reset.svg`} alt="" width="16" />
-            Reset to default
-          </button>
-        </section>
+/** About this PC tab: system information on the left, credits on the right. */
+function AboutTab() {
+  return (
+    <div className="options-columns">
+      <div>
+        <h3 className="options-subtitle">Portfolio OS</h3>
+        <dl className="system-info">
+          <dt>Owner</dt>
+          <dd>Antonio Pirani</dd>
+          <dt>Version</dt>
+          <dd>{version}</dd>
+          {BUILD_DATE && (
+            <>
+              <dt>Last update</dt>
+              <dd>{BUILD_DATE}</dd>
+            </>
+          )}
+          <dt>Built with</dt>
+          <dd>
+            <img src="/sprites/icons/react.svg" alt="" /> React
+            <img src="/sprites/icons/vite.svg" alt="" /> Vite
+          </dd>
+          <dt>Source code</dt>
+          <dd>
+            <a
+              href="https://github.com/AntonioPirani/antoniopirani.github.io"
+              target="_blank"
+              rel="noreferrer"
+              title="Source code (opens in a new tab)"
+            >
+              GitHub ↗
+            </a>
+          </dd>
+        </dl>
+      </div>
 
-        <section className="options-section">
-          <h2>Achievements</h2>
-          <ul className="achievements">
-            {Array.from({ length: ACHIEVEMENT_SLOTS }, (_, i) => (
-              <li key={i} className="achievement">
-                <span className="achievement-icon" aria-hidden="true">?</span>
-                <span>????</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="options-section">
-          <h2>Credits</h2>
-          <p>
+      <aside className="options-card">
+        <h3>Credits</h3>
+        <ul className="credits">
+          <li>
             Weather data by{' '}
             <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" title="Open-Meteo (opens in a new tab)">
               Open-Meteo
             </a>{' '}
             (CC BY 4.0)
-          </p>
-          <p>Font: Press Start 2P (SIL Open Font License)</p>
-          <p>
+          </li>
+          <li>Font: Press Start 2P (SIL Open Font License)</li>
+          <li>
             Icons:{' '}
             <a href="https://www.svgrepo.com/" target="_blank" rel="noreferrer" title="SVG Repo (opens in a new tab)">
               SVG Repo
@@ -203,20 +313,63 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
             <a href="https://tabler.io/icons" target="_blank" rel="noreferrer" title="Tabler Icons (opens in a new tab)">
               Tabler Icons
             </a>
-          </p>
-          <p>Made with React and Vite · Pixel art by Claude Code</p>
-          <p>
-            <a
-              href="https://github.com/AntonioPirani/antoniopirani.github.io"
-              target="_blank"
-              rel="noreferrer"
-              title="Source code (opens in a new tab)"
+          </li>
+          <li>Pixel art by Claude Code</li>
+        </ul>
+      </aside>
+    </div>
+  );
+}
+
+/**
+ * The Options page, split into tabs: General, World, Achievements, About this PC.
+ * @param {object} props
+ * @param {{ id: string, label: string }[]} props.items - Pages for the sidebar.
+ * @param {number} props.selected - Index of this page in items.
+ * @param {(index: number) => void} props.onNavigate - Switches page.
+ * @param {() => void} props.onClose - Closes the explorer.
+ * @param {object} props.settings - Current settings.
+ * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
+ */
+function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange }) {
+  const [tab, setTab] = useState('general');
+  const current = TABS.find((t) => t.id === tab);
+  const goHome = tab !== 'general' ? () => setTab('general') : undefined;
+
+  return (
+    <ExplorerWindow
+      title="Options"
+      path={[{ label: 'Options', onClick: goHome }, { label: current.label }]}
+      items={items}
+      selected={selected}
+      onNavigate={onNavigate}
+      onClose={onClose}
+      onUp={goHome}
+      contentKey={tab}
+    >
+      <div className="options">
+        <div className="options-tabs" role="tablist" aria-label="Options sections">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              id={`options-tab-${t.id}`}
+              role="tab"
+              aria-selected={t.id === tab}
+              aria-controls="options-panel"
+              className={t.id === tab ? 'options-tab active' : 'options-tab'}
+              onClick={() => setTab(t.id)}
             >
-              Source code on GitHub ↗
-            </a>
-          </p>
-          <p className="options-version">Version {version}</p>
-        </section>
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div id="options-panel" role="tabpanel" aria-labelledby={`options-tab-${tab}`}>
+          {tab === 'general' && <GeneralTab settings={settings} onSettingsChange={onSettingsChange} />}
+          {tab === 'world' && <WorldTab settings={settings} onSettingsChange={onSettingsChange} />}
+          {tab === 'achievements' && <AchievementsTab />}
+          {tab === 'about' && <AboutTab />}
+        </div>
       </div>
     </ExplorerWindow>
   );

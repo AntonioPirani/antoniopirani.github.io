@@ -3,39 +3,109 @@
   line-height: 1.5;
 }
 
-/* Every section separated by a line */
-.options-section {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border, #c3cbd8);
+/* ===== Tabs ===== */
+
+/* Stays at the top while the content scrolls. The negative margins cancel
+   the content's 1.5rem padding, so the bar spans the whole width. */
+.options-tabs {
+  position: sticky;
+  top: -1.5rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+  margin: -1.5rem -1.5rem 1.5rem;
+  padding: 0.75rem 1.5rem 0;
+  background: var(--content-bg);
+  border-bottom: 1px solid var(--border);
 }
 
-.options-section:first-child {
-  padding-top: 0;
-  border-top: none;
+.options-tab {
+  margin-bottom: -1px; /* the active tab covers the bar's bottom line */
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
 }
 
-.options-section h2 {
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
-  color: var(--heading, #1d3556);
+.options-tab:hover {
+  background: var(--hover-bg);
+  color: var(--text);
 }
+
+.options-tab.active {
+  border-color: var(--border);
+  background: var(--content-bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== Two columns: settings on the left, a card on the right ===== */
+
+.options-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .options-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.options-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--window-bg);
+}
+
+.options-card h3,
+.options-subtitle {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.options-card p {
+  margin-bottom: 0.5rem;
+}
+
+.options a {
+  color: var(--accent);
+}
+
+/* ===== Fields ===== */
 
 .options-field {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
 }
 
 .options-label {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   font-size: 0.7rem;
-  color: var(--text-muted, #5a6478);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* Short explanation under a title or a checkbox */
+.options-hint {
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 /* Option buttons */
 .option-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
@@ -44,10 +114,10 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.75rem;
-  border: 2px solid var(--input-border, #9aa6b8);
+  border: 2px solid var(--input-border);
   border-radius: 8px;
-  background: var(--toolbar-bg, #dde3ec);
-  color: var(--text, #1f2433);
+  background: var(--toolbar-bg);
+  color: var(--text);
   font: inherit;
   font-size: 0.85rem;
   white-space: nowrap;
@@ -55,7 +125,7 @@
 }
 
 .option-button:hover {
-  border-color: var(--text-muted, #5a6478);
+  border-color: var(--text-muted);
 }
 
 .option-button.selected {
@@ -64,22 +134,54 @@
   font-weight: 600;
 }
 
+/* Checkbox and label on one row, centred on each other; explanation below the label */
+.options-toggle {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.options-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.options-toggle .options-hint {
+  grid-column: 2; /* under the label, not under the checkbox */
+  margin-bottom: 0;
+}
+
+/* Greyed out when it doesn't apply */
+.options-toggle:has(input:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.options-toggle input:disabled {
+  cursor: default;
+}
+
 /* Location */
 .options-select-wrap {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.75rem;
-  border: 2px solid var(--input-border, #9aa6b8);
+  border: 2px solid var(--input-border);
   border-radius: 8px;
-  background: var(--toolbar-bg, #dde3ec);
+  background: var(--toolbar-bg);
 }
 
 .options-select {
   min-width: 10rem;
   border: none;
   background: transparent;
-  color: var(--text, #1f2433);
+  color: var(--text);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -104,31 +206,44 @@
   filter: brightness(0) invert(1);
 }
 
-/* Settings: checkbox right after its label */
-.options-toggle {
+/* ===== Keyboard shortcuts ===== */
+
+.shortcuts {
+  margin: 0 0 0.75rem;
+}
+
+.shortcut {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  width: fit-content;
-  padding: 0.4rem 0;
-  cursor: pointer;
+  padding: 0.3rem 0;
 }
 
-.options-toggle input {
-  width: 1.1rem;
-  height: 1.1rem;
-  cursor: pointer;
+.shortcut dt {
+  display: flex;
+  gap: 0.25rem;
+  min-width: 4.5rem;
 }
 
-.options-toggle span {
-  min-width: 8rem;
+.shortcut dd {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
-.options-theme {
-  margin-top: 1rem;
+.options kbd {
+  min-width: 1.8rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--input-border);
+  border-bottom-width: 3px; /* looks like a physical key */
+  border-radius: 4px;
+  background: var(--content-bg);
+  font-family: inherit;
+  font-size: 0.8rem;
+  text-align: center;
 }
 
-/* Achievements */
+/* ===== Achievements ===== */
+
 .achievements {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
@@ -143,9 +258,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.9rem 0.5rem;
-  border: 1px dashed var(--input-border, #9aa6b8);
+  border: 1px dashed var(--input-border);
   border-radius: 6px;
-  color: var(--text-muted, #5a6478);
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -155,22 +270,46 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--toolbar-bg, #dde3ec);
+  background: var(--toolbar-bg);
   font-family: 'Pixel', monospace;
   font-size: 0.9rem;
 }
 
-/* Credits */
-.options-section p {
+/* ===== About this PC ===== */
+
+.system-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+}
+
+.system-info dt {
+  color: var(--text-muted);
+}
+
+.system-info dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.system-info img {
+  width: 16px;
+  height: 16px;
+}
+
+.system-info img + img,
+.system-info dd img:not(:first-child) {
+  margin-left: 0.6rem; /* space between "React" and the Vite icon */
+}
+
+.credits {
+  padding-left: 1.1rem;
+}
+
+.credits li {
   margin-bottom: 0.4rem;
-}
-
-.options-section a {
-  color: var(--accent, #2d6fc7);
-}
-
-.options-version {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--text-muted, #5a6478);
 }
