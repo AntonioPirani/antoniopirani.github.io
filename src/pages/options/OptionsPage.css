@@ -124,6 +124,10 @@
   min-width: 8rem;
 }
 
+.options-theme {
+  margin-top: 1rem;
+}
+
 /* Achievements */
 .achievements {
   display: grid;

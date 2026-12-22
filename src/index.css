@@ -15,6 +15,49 @@ html, body, #root {
   background: #1a1a1a;
 }
 
+/* ===== Theme colours ===== */
+.stage {
+  --window-bg: #f4f6fa;
+  --content-bg: #ffffff;
+  --sidebar-bg: #e9eef6;
+  --toolbar-bg: #e6ebf3;
+  --hover-bg: #dbe6f5;
+  --active-bg: #cfe0f7;
+  --border: #c3cbd8;
+  --input-border: #9aa6b8;
+  --text: #1f2433;
+  --text-muted: #5a6478;
+  --heading: #1d3556;
+  --accent: #2d6fc7;
+  --label: #6b6450;
+}
+
+.stage[data-theme="dark"] {
+  color-scheme: dark; /* checkbox, select, scrollbar and search bar become dark by themselves */
+  --window-bg: #1b1f2a;
+  --content-bg: #151922;
+  --sidebar-bg: #1f2430;
+  --toolbar-bg: #262c3a;
+  --hover-bg: #2a3347;
+  --active-bg: #2f3d57;
+  --border: #343b4d;
+  --input-border: #4a5368;
+  --text: #e4e7ee;
+  --text-muted: #9aa3b5;
+  --heading: #a9c4ee;
+  --accent: #6aa5f2;
+  --label: #b8ae94;
+}
+
+/* black icons are turned to white */
+.stage[data-theme="dark"] :is(.explorer-link-icon[src$="/github.svg"],
+                              .explorer-link-icon[src$="/itchio.svg"],
+                              .explorer-filter img,
+                              .contact-button.secondary .contact-button-icon) {
+  filter: brightness(0) invert(1);
+}
+
+
 /* Option: reduce motion. Stops the weather and lightning, and makes the zoom instant. */
 .reduce-motion .strip-track,
 .reduce-motion .tiles {

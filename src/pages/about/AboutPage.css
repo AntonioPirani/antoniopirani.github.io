@@ -12,7 +12,7 @@
 .about h2 {
   margin: 1.75rem 0 0.6rem;
   font-size: 1.1rem;
-  color: #1d3556;
+  color: var(--heading);
 }
 
 .about p {
@@ -55,6 +55,7 @@
   border-radius: 8px;
   overflow: hidden;
   background: #f3efe2;
+  color: #1f2433;
 }
 
 .passport-head {
@@ -182,7 +183,7 @@
 
 .timeline {
   padding-left: 1rem;
-  border-left: 2px solid #c3cbd8;
+  border-left: 2px solid var(--border);
   list-style: none;
 }
 
@@ -197,7 +198,7 @@
 .timeline-meta {
   margin-bottom: 0.25rem !important;
   font-size: 0.85rem;
-  color: #5a6478;
+  color: var(--text-muted);
 }
 
 /* ===== Skills, languages, interests ===== */
@@ -212,7 +213,7 @@
 
 .skill-row dt {
   font-size: 0.7rem;
-  color: #6b6450;
+  color: var(--label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }

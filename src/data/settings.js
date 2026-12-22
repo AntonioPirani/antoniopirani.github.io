@@ -3,7 +3,8 @@ export const DEFAULT_SETTINGS = {
   weather: 'live',
   time: 'live',
   location: 'klu',
-  theme: 'light',
+  theme: 'auto',            // 'light' | 'dark' | 'auto'
+  themeFollowsRoom: true,   // Auto: true = follows the room, false = follows the PC
   reduceMotion: false,
   skipZoom: false,
 };

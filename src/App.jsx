@@ -24,6 +24,17 @@ function App() {
   const [monitorOn, setMonitorOn] = useState(true);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [cameraMoving, setCameraMoving] = useState(false);
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+
+  // Follows the PC's light/dark setting, also when it changes while the page is open.
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => setSystemDark(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   /**
    * Selects a menu entry and remembers it, so its screen overlay stays visible.
@@ -123,12 +134,20 @@ function App() {
   // What the room shows: the real values, or the visitor's choice from Options.
   const shownTime = settings.time === 'live' ? time : settings.time;
   const shownWeather = settings.weather === 'live' ? weather : settings.weather;
+  
+  // Theme of the pages: the visitor's choice, or with Auto the room's time or the PC's setting.
+  let theme = settings.theme;
+  if (theme === 'auto') {
+    const dark = settings.themeFollowsRoom ? shownTime === 'night' : systemDark;
+    theme = dark ? 'dark' : 'light';
+  } 
+  
   const stageClass = [settings.reduceMotion && 'reduce-motion', settings.skipZoom && 'skip-zoom']
     .filter(Boolean)
     .join(' ');
 
   return (
-    <Stage className={stageClass}>
+    <Stage className={stageClass} theme={theme}>
       <Room
         items={menuItems}
         selected={selected}

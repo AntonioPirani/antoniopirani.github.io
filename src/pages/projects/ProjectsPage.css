@@ -22,8 +22,8 @@
 
 .project-folder:hover,
 .project-folder:focus-visible {
-  background: #e6f0fc;
-  border-color: #9cc3ef;
+  background: var(--hover-bg);
+  border-color: var(--accent);
   outline: none;
 }
 
@@ -52,7 +52,7 @@
 
 .project-stack {
   font-size: 0.85rem;
-  color: #5a6478;
+  color: var(--text-muted);
 }
 
 /* One project */
@@ -70,7 +70,7 @@
 
 .project-meta {
   margin-bottom: 1rem;
-  color: #5a6478;
+  color: var(--text-muted);
 }
 
 .project-details p {
@@ -80,7 +80,7 @@
 .project-progress {
   height: 0.5rem;
   margin-bottom: 1rem;
-  background: #dde3ec;
+  background: var(--toolbar-bg);
 }
 
 .project-progress div {
@@ -97,7 +97,7 @@
 
 .project-images img {
   width: 100%;
-  border: 1px solid #c3cbd8;
+  border: 1px solid var(--border);
 }
 
 .project-links {

@@ -7,7 +7,8 @@ import { version } from '../../../package.json';
 const ICONS = '/sprites/icons/options/';
 const WEATHERS = ['live', 'clear', 'cloudy', 'covered', 'rainy', 'snowy', 'storm', 'fog'];
 const TIMES = ['live', 'day', 'sunset', 'night'];
-const ACHIEVEMENT_SLOTS = 6;
+const ACHIEVEMENT_SLOTS = 3;
+const THEMES = ['light', 'dark', 'auto'];
 
 /**
  * Makes the first letter of a word uppercase, for labels.
@@ -103,6 +104,22 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
             checked={settings.skipZoom}
             onChange={(skipZoom) => onSettingsChange({ skipZoom })}
           />
+          <div className="options-field options-theme">
+            <p className="options-label">Theme</p>
+            <OptionButtons
+              label="Theme"
+              options={THEMES}
+              value={settings.theme}
+              onChange={(theme) => onSettingsChange({ theme })}
+            />
+            {settings.theme === 'auto' && (
+              <Toggle
+                label="Follow the room's time of day (off: follow your PC)"
+                checked={settings.themeFollowsRoom}
+                onChange={(themeFollowsRoom) => onSettingsChange({ themeFollowsRoom })}
+              />
+            )}
+          </div>
         </section>
 
         <section className="options-section">

@@ -10,7 +10,7 @@
   border: 2px solid #1d3556;
   border-radius: 8px;
   overflow: hidden;
-  background: #fff;
+  background: var(--content-bg);
 }
 
 .contact-head {
@@ -32,7 +32,7 @@
 .contact-label {
   margin-bottom: 0.3rem;
   font-size: 0.7rem;
-  color: #6b6450;
+  color: var(--label);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -77,8 +77,8 @@
 }
 
 .contact-button.secondary {
-  background: #fff;
-  color: #2d6fc7;
+  background: var(--content-bg);
+  color: var(--accent);
 }
 
 .contact-button.copied {
@@ -89,14 +89,14 @@
 .contact-divider {
   margin: 1.4rem 0;
   border: none;
-  border-top: 1px solid #e3e8ef;
+  border-top: 1px solid var(--border);
 }
 
 .contact-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: #2d6fc7;
+  color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }
