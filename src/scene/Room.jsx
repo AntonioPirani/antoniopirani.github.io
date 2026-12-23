@@ -54,8 +54,10 @@ function Sprite({ src, area, className = '' }) {
  * @param {boolean} props.cameraMoving - Whether the camera is zooming back out.
  * @param {boolean} props.monitorOn - Whether the monitor is switched on.
  * @param {() => void} props.onTogglePower - Called when the monitor's power button is clicked.
+ * @param {'light' | 'dark'} props.theme - Theme of the pages, so the monitor shows matching screens.
  */
-function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed, cameraMoving, monitorOn, onTogglePower }) {
+function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zoomed, cameraMoving, monitorOn, onTogglePower, theme }) {
+  const dark = theme === 'dark';
   const cameraStyle = zoomStyle(selected !== null ? items[selected].area : zoomArea);
   const sceneClass = ['scene', zoomed && 'zoomed', cameraMoving && 'camera-moving', !monitorOn && 'monitor-off']
     .filter(Boolean)
@@ -99,7 +101,7 @@ function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zo
               <img
                 key={items[i].id}
                 className={i === selected ? 'layer preview active' : 'layer preview'}
-                src={items[i].preview}
+                src={dark ? items[i].previewDark : items[i].preview}
                 alt=""
                 style={toStyle(items[i].area)}
               />
@@ -107,7 +109,7 @@ function Room({ items, selected, seen, time, weather, lightOn, onToggleLight, zo
           </div>
         )}
         {selected !== null && items[selected].turn && (
-          <Sprite src={items[selected].turn} area={items[selected].area} className="item-turn" />
+          <Sprite src={dark ? items[selected].turnDark : items[selected].turn} area={items[selected].area} className="item-turn" />
         )}
       </div>
 

@@ -59,7 +59,9 @@ function roomImages() {
 export function preloadImages() {
   const all = [
     ...menuItems.map((item) => item.preview),
+    ...menuItems.map((item) => item.previewDark),
     ...menuItems.map((item) => item.turn),
+    ...menuItems.map((item) => item.turnDark),
     ...roomImages(),
     ...windowImages(),
   ];

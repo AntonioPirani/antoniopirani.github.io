@@ -188,6 +188,7 @@ function App() {
           setMonitorOn(!monitorOn);
           achievements.report({ type: 'monitor', on: !monitorOn });
         }}
+        theme={theme}
       />
       <MainMenu
         items={menuItems}
