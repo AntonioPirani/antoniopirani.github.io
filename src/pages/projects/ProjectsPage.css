@@ -69,7 +69,6 @@
 }
 
 .project-meta {
-  margin-bottom: 1rem;
   color: var(--text-muted);
 }
 
@@ -77,15 +76,43 @@
   margin-bottom: 1rem;
 }
 
-.project-progress {
-  height: 0.5rem;
-  margin-bottom: 1rem;
-  background: var(--toolbar-bg);
+.project-header {
+  margin-bottom: 1.5rem;
 }
 
-.project-progress div {
-  height: 100%;
-  background: #e9a23b;
+.project-meta {
+  margin-bottom: 0.6rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--toolbar-bg);
+  font-size: 0.85rem;
+}
+
+.project-details h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--heading);
+}
+
+.project-highlights {
+  margin-bottom: 1.5rem;
+  padding-left: 1.2rem;
+}
+
+.project-highlights li {
+  margin-bottom: 0.4rem;
 }
 
 .project-images {
@@ -108,8 +135,86 @@
 
 .project-links a {
   padding: 0.5rem 1rem;
-  background: #2d6fc7;
+  background: var(--accent);
   color: #fff;
   text-decoration: none;
   border-radius: 4px;
+}
+
+/* ===== Filters ===== */
+
+.project-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.filter-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.filter-group legend {
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-chip {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--toolbar-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  border-color: var(--text-muted);
+}
+
+.filter-chip.selected {
+  border-color: #1d9e75;
+  background: transparent;
+  font-weight: 600;
+}
+
+.filter-clear {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filter-clear:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.project-results {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.project-empty {
+  color: var(--text-muted);
 }

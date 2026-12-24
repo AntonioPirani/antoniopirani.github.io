@@ -43,6 +43,22 @@
   font-weight: 600;
 }
 
+/* Tab that contains text found by "Find in page" */
+.options-tab.has-matches {
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 #ffe066;
+}
+
+.options-tab-count {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #ffe066;
+  color: #1f2433;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 /* ===== Two columns: settings on the left, a card on the right ===== */
 
 .options-columns {

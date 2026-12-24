@@ -395,6 +395,8 @@ function AboutTab() {
 
 /**
  * The Options page, split into tabs: General, World, Achievements, About this PC.
+ * Every tab stays in the page (the closed ones are hidden), so "Find in page"
+ * can find text in all of them and mark the tabs that contain it.
  * @param {object} props
  * @param {{ id: string, label: string }[]} props.items - Pages for the sidebar.
  * @param {number} props.selected - Index of this page in items.
@@ -402,12 +404,31 @@ function AboutTab() {
  * @param {() => void} props.onClose - Closes the explorer.
  * @param {object} props.settings - Current settings.
  * @param {(changes: object) => void} props.onSettingsChange - Changes some settings.
- * @param {object} props.live - Last weather from the service
+ * @param {object} props.live - Last weather from the service.
+ * @param {string[]} props.unlocked - Ids of the unlocked achievements.
  */
 function OptionsPage({ items, selected, onNavigate, onClose, settings, onSettingsChange, live, unlocked }) {
   const [tab, setTab] = useState('general');
+  const [findCounts, setFindCounts] = useState({});
   const current = TABS.find((t) => t.id === tab);
   const goHome = tab !== 'general' ? () => setTab('general') : undefined;
+
+  const panels = {
+    general: <GeneralTab settings={settings} onSettingsChange={onSettingsChange} />,
+    world: <WorldTab settings={settings} onSettingsChange={onSettingsChange} live={live} />,
+    achievements: <AchievementsTab unlocked={unlocked} />,
+    about: <AboutTab />,
+  };
+
+  /**
+   * Opens a tab from its button and scrolls back to the top.
+   * @param {string} id - The tab to open.
+   * @param {React.MouseEvent} e - The click.
+   */
+  function selectTab(id, e) {
+    setTab(id);
+    e.currentTarget.closest('.explorer-content').scrollTop = 0;
+  }
 
   return (
     <ExplorerWindow
@@ -418,31 +439,48 @@ function OptionsPage({ items, selected, onNavigate, onClose, settings, onSetting
       onNavigate={onNavigate}
       onClose={onClose}
       onUp={goHome}
-      contentKey={tab}
+      onFindChange={setFindCounts}
+      onFindSection={setTab}
     >
       <div className="options">
         <div className="options-tabs" role="tablist" aria-label="Options sections">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              id={`options-tab-${t.id}`}
-              role="tab"
-              aria-selected={t.id === tab}
-              aria-controls="options-panel"
-              className={t.id === tab ? 'options-tab active' : 'options-tab'}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
+          {TABS.map((t) => {
+            const matches = findCounts[t.id] ?? 0;
+            const className = ['options-tab', t.id === tab && 'active', matches > 0 && 'has-matches']
+              .filter(Boolean)
+              .join(' ');
+
+            return (
+              <button
+                key={t.id}
+                id={`options-tab-${t.id}`}
+                role="tab"
+                aria-selected={t.id === tab}
+                aria-controls={`options-panel-${t.id}`}
+                className={className}
+                onClick={(e) => selectTab(t.id, e)}
+              >
+                {t.label}
+                {matches > 0 && (
+                  <span className="options-tab-count" aria-label={`${matches} matches`}>{matches}</span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <div id="options-panel" role="tabpanel" aria-labelledby={`options-tab-${tab}`}>
-          {tab === 'general' && <GeneralTab settings={settings} onSettingsChange={onSettingsChange} />}
-          {tab === 'world' && <WorldTab settings={settings} onSettingsChange={onSettingsChange} live={live} />}
-          {tab === 'achievements' && <AchievementsTab unlocked={unlocked} />}
-          {tab === 'about' && <AboutTab />}
-        </div>
+        {TABS.map((t) => (
+          <div
+            key={t.id}
+            id={`options-panel-${t.id}`}
+            role="tabpanel"
+            aria-labelledby={`options-tab-${t.id}`}
+            hidden={t.id !== tab}
+            data-find-section={t.id}
+          >
+            {panels[t.id]}
+          </div>
+        ))}
       </div>
     </ExplorerWindow>
   );
